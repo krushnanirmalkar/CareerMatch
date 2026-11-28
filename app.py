@@ -8,144 +8,229 @@ import re
 from pypdf import PdfReader
 
 # --------------------------------------------------
-# Page Configuration & Professional Styling
+# Page Configuration
 # --------------------------------------------------
 st.set_page_config(
-    page_title="Drishti • AI Career & Readiness Engine",
-    page_icon="👁️",
+    page_title="Drishti | Career Intelligence & Readiness Platform",
+    page_icon="🧭",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
 
-# Custom CSS for modern glassmorphism, responsive cards, polished typography & pill badges
+# --------------------------------------------------
+# Professional SaaS Design System (Clean, Minimal, High-End Corporate)
+# --------------------------------------------------
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
     
     html, body, [class*="css"] {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        color: #1E293B;
     }
-    
-    /* Hero Banner */
-    .hero-container {
-        background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(147, 51, 234, 0.08) 50%, rgba(59, 130, 246, 0.05) 100%);
-        border: 1px solid rgba(99, 102, 241, 0.25);
-        border-radius: 16px;
+
+    /* Background & Container */
+    .stApp {
+        background-color: #F8FAFC;
+    }
+
+    /* Clean Navbar / Header */
+    .drishti-header {
+        background: #FFFFFF;
+        border-bottom: 1px solid #E2E8F0;
         padding: 24px 32px;
-        margin-bottom: 24px;
-        backdrop-filter: blur(10px);
+        margin: -4rem -4rem 2rem -4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
     }
-    .hero-title {
-        font-size: 2.2rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, #6366F1 0%, #A855F7 50%, #EC4899 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 8px;
-    }
-    .hero-subtitle {
-        color: #94A3B8;
-        font-size: 1.05rem;
-        font-weight: 500;
-        line-height: 1.5;
-    }
-
-    /* Cards */
-    .glass-card {
-        background: rgba(30, 41, 59, 0.5);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 14px;
-        padding: 20px 24px;
-        margin-bottom: 16px;
-        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Skill badges */
-    .badge-matched {
-        display: inline-block;
-        background: rgba(16, 185, 129, 0.15);
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        color: #34D399;
-        font-weight: 600;
-        font-size: 0.85rem;
-        padding: 4px 12px;
-        border-radius: 20px;
-        margin: 4px 4px 4px 0;
-    }
-    .badge-missing {
-        display: inline-block;
-        background: rgba(239, 68, 68, 0.15);
-        border: 1px solid rgba(239, 68, 68, 0.4);
-        color: #F87171;
-        font-weight: 600;
-        font-size: 0.85rem;
-        padding: 4px 12px;
-        border-radius: 20px;
-        margin: 4px 4px 4px 0;
-    }
-    .badge-secondary {
-        display: inline-block;
-        background: rgba(148, 163, 184, 0.12);
-        border: 1px solid rgba(148, 163, 184, 0.3);
-        color: #CBD5E1;
-        font-weight: 500;
-        font-size: 0.82rem;
-        padding: 4px 10px;
-        border-radius: 20px;
-        margin: 4px 4px 4px 0;
-    }
-
-    /* Fallback Career Cards */
-    .rec-card {
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
-        border: 1px solid rgba(99, 102, 241, 0.3);
-        border-radius: 14px;
-        padding: 20px;
-        text-align: center;
-        transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .rec-card:hover {
-        transform: translateY(-3px);
-        border-color: #6366F1;
-    }
-    .rec-badge {
-        font-size: 1.8rem;
-        margin-bottom: 8px;
-    }
-    .rec-role {
-        font-size: 1.15rem;
+    .brand-title {
+        font-size: 1.5rem;
         font-weight: 700;
+        color: #0F172A;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .brand-badge {
+        background: #EFF6FF;
+        color: #2563EB;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 6px;
+        border: 1px solid #DBEAFE;
+    }
+    .brand-sub {
+        color: #64748B;
+        font-size: 0.9rem;
+        margin-top: 4px;
+        font-weight: 400;
+    }
+
+    /* Structured Panels */
+    .content-panel {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    }
+    .panel-header {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #0F172A;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #F1F5F9;
+        padding-bottom: 10px;
+    }
+
+    /* Badges */
+    .skill-chip-matched {
+        display: inline-flex;
+        align-items: center;
+        background: #F0FDF4;
+        color: #166534;
+        border: 1px solid #BBF7D0;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        margin: 3px;
+    }
+    .skill-chip-missing {
+        display: inline-flex;
+        align-items: center;
+        background: #FEF2F2;
+        color: #991B1B;
+        border: 1px solid #FECACA;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        margin: 3px;
+    }
+    .skill-chip-secondary {
+        display: inline-flex;
+        align-items: center;
+        background: #F8FAFC;
+        color: #475569;
+        border: 1px solid #E2E8F0;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        margin: 3px;
+    }
+
+    /* Clean Result Card */
+    .metric-hero {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin: 16px 0;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .metric-value-huge {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #0F172A;
+    }
+
+    /* Fallback / Exploration Cards */
+    .career-result-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 18px;
+        text-align: left;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        transition: border-color 0.15s ease;
+    }
+    .career-result-card:hover {
+        border-color: #2563EB;
+    }
+    .career-rank {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #2563EB;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
         margin-bottom: 6px;
     }
-    .rec-score {
-        color: #818CF8;
+    .career-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #0F172A;
+        margin-bottom: 6px;
+    }
+    .career-match-bar {
         font-size: 1.25rem;
-        font-weight: 800;
+        font-weight: 700;
+        color: #059669;
     }
 
-    /* Upload Box */
-    .upload-container {
-        border: 2px dashed rgba(99, 102, 241, 0.4);
-        background: rgba(15, 23, 42, 0.5);
-        border-radius: 14px;
-        padding: 20px;
-        margin-bottom: 20px;
-    }
-
-    /* Tabs styling */
+    /* Clean Tabs */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
+        gap: 24px;
+        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 0px;
     }
     .stTabs [data-baseweb="tab"] {
-        border-radius: 8px 8px 0px 0px;
-        padding: 10px 20px;
-        font-weight: 600;
+        color: #64748B;
+        font-size: 0.95rem;
+        font-weight: 500;
+        padding: 10px 4px;
+        border: none !important;
+        background: transparent !important;
+    }
+    .stTabs [aria-selected="true"] {
+        color: #2563EB !important;
+        font-weight: 600 !important;
+        border-bottom: 2px solid #2563EB !important;
+    }
+
+    /* Form buttons */
+    .stButton>button {
+        background-color: #2563EB !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+        padding: 10px 24px !important;
+        box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2) !important;
+    }
+    .stButton>button:hover {
+        background-color: #1D4ED8 !important;
     }
 </style>
 """, unsafe_allow_html=True)
 
 # --------------------------------------------------
-# Load Models, Encoders, and ESCO Matrix
+# Top SaaS App Header
+# --------------------------------------------------
+st.markdown("""
+<div class="drishti-header">
+    <div>
+        <div class="brand-title">
+            🧭 Drishti
+            <span class="brand-badge">Intelligence Engine</span>
+        </div>
+        <div class="brand-sub">
+            AI-driven role readiness scoring, skill gap diagnostics, and career transition mapping.
+        </div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+# --------------------------------------------------
+# Load Artifacts
 # --------------------------------------------------
 MODEL_DIR = "model"
 DATA_DIR = "data"
@@ -218,9 +303,6 @@ except Exception as e:
     st.exception(e)
     st.stop()
 
-# --------------------------------------------------
-# Helpers
-# --------------------------------------------------
 categorical_columns = ["Education_Level", "Specialization", "Interests"]
 education_options = list(encoder.categories_[0])
 specialization_options = list(encoder.categories_[1])
@@ -264,9 +346,6 @@ def load_evaluation_metrics():
             return json.load(f)
     return None
 
-# --------------------------------------------------
-# Resume Parsing Logic
-# --------------------------------------------------
 def extract_text_from_file(uploaded_file):
     text = ""
     try:
@@ -284,15 +363,11 @@ def extract_text_from_file(uploaded_file):
 
 def parse_resume_content(text):
     text_lower = text.lower()
-    
-    # 1. Detect Education Level
     detected_edu = None
     edu_priority = ["phd", "m.tech", "mca", "mba", "m.sc", "m.com", "b.tech", "bca", "b.sc", "bba", "b.com", "ba", "diploma", "12th", "10th"]
     for edu in edu_priority:
-        # Match with word boundaries
         pattern = r'\b' + re.escape(edu) + r'\b'
         if re.search(pattern, text_lower):
-            # Map back to exact casing in education_options
             for opt in education_options:
                 if opt.lower() == edu:
                     detected_edu = opt
@@ -300,7 +375,6 @@ def parse_resume_content(text):
             if detected_edu:
                 break
                 
-    # 2. Detect Specialization
     detected_spec = None
     for spec in specialization_options:
         spec_words = spec.lower().split()
@@ -308,14 +382,12 @@ def parse_resume_content(text):
             detected_spec = spec
             break
 
-    # 3. Detect Skills
     detected_skills = []
     for skill in known_skills:
         skill_clean = skill.lower()
         if re.search(r'\b' + re.escape(skill_clean) + r'\b', text_lower):
             detected_skills.append(skill)
 
-    # 4. Detect Interest
     detected_interest = None
     for interest in interest_options:
         if re.search(r'\b' + re.escape(interest.lower()) + r'\b', text_lower):
@@ -324,29 +396,7 @@ def parse_resume_content(text):
 
     return detected_edu, detected_spec, detected_interest, detected_skills
 
-# --------------------------------------------------
-# Hero Header
-# --------------------------------------------------
-st.markdown("""
-<div class="hero-container">
-    <div class="hero-title">👁️ Drishti (दृष्टि)</div>
-    <div class="hero-subtitle">
-        AI-Powered Career Intelligence, Resume Parser, Readiness Evaluation & Skill Gap Navigation Platform.
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-# --------------------------------------------------
-# Tabs
-# --------------------------------------------------
-tab1, tab2, tab3, tab4 = st.tabs([
-    "🎯 Target Role & Skill Gap Analysis",
-    "🔍 Career Exploration (KNN)",
-    "📚 Role Benchmark & ESCO Taxonomy",
-    "📈 Model Evaluation & Benchmarks"
-])
-
-# Initialize session state for pre-filling inputs from resume
+# Session State for Resume Prefill
 if "parsed_edu" not in st.session_state:
     st.session_state.parsed_edu = education_options[0]
 if "parsed_spec" not in st.session_state:
@@ -356,19 +406,29 @@ if "parsed_int" not in st.session_state:
 if "parsed_skills" not in st.session_state:
     st.session_state.parsed_skills = []
 
+# --------------------------------------------------
+# Navigation Tabs
+# --------------------------------------------------
+tab1, tab2, tab3, tab4 = st.tabs([
+    "Target Role Analysis",
+    "Career Discovery",
+    "Industry Competencies (ESCO)",
+    "Model Evaluation & Stats"
+])
+
 # ==================================================
 # TAB 1: Target Role & Skill Gap Analysis
 # ==================================================
 with tab1:
-    st.markdown("### 🎯 Assess Your Readiness for a Target Career")
-    st.caption("Upload your resume for instant auto-filling, or manually configure your profile to evaluate career readiness.")
+    col_main, col_sidebar = st.columns([2, 1], gap="large")
 
-    # Resume Upload Section
-    with st.expander("📄 Optional: Upload Resume to Auto-Fill Profile (PDF or TXT)", expanded=True):
+    with col_sidebar:
+        st.markdown("#### Quick Profile Import")
         uploaded_resume = st.file_uploader(
-            "Upload your resume to automatically extract your qualification, specialization, and skills",
+            "Upload Resume (PDF / TXT)",
             type=["pdf", "txt"],
-            key="resume_uploader_gap"
+            key="resume_uploader_gap",
+            help="Parses education, specialization, and technical competencies automatically."
         )
         if uploaded_resume is not None:
             resume_text = extract_text_from_file(uploaded_resume)
@@ -379,69 +439,68 @@ with tab1:
                 if d_int: st.session_state.parsed_int = d_int
                 if d_skills: st.session_state.parsed_skills = d_skills
                 
-                st.success(
-                    f"✅ **Resume Parsed Successfully!** "
-                    f"Detected: Degree = **{d_edu or 'Not Found'}**, Major = **{d_spec or 'Not Found'}**, Skills = **{len(d_skills)} skills found**."
-                )
-                if d_skills:
-                    st.write("Identified Skills: " + ", ".join([f"`{s}`" for s in d_skills]))
+                st.success(f"Resume parsed: {len(d_skills)} skills & {d_edu or 'degree'} detected.")
 
-    st.write("")
+        st.markdown("---")
+        st.markdown("**Engine Specifications:**")
+        st.caption("• **Instance Matching:** K-Nearest Neighbors")
+        st.caption("• **Readiness Calibration:** Logistic Regression")
+        st.caption("• **Skill Benchmarks:** Random Forest Ensemble")
+        st.caption("• **Taxonomy Standard:** European Commission ESCO")
 
-    with st.container():
-        c_target, c_spec = st.columns(2)
-        with c_target:
+    with col_main:
+        st.markdown("#### Candidate Profile & Target Role")
+        
+        c1, c2 = st.columns(2)
+        with c1:
             target_role = st.selectbox(
-                "Target Career Path 🎯",
+                "Target Role",
                 available_roles,
-                help="Select the exact role you are aspiring to reach."
+                help="Desired position you want to evaluate against."
             )
-            # Default to parsed_edu index
             edu_idx = education_options.index(st.session_state.parsed_edu) if st.session_state.parsed_edu in education_options else 0
             user_education = st.selectbox(
-                "Highest Education Level 🎓",
+                "Education Level",
                 education_options,
                 index=edu_idx,
                 key="gap_edu"
             )
-        with c_spec:
+        with c2:
             spec_idx = specialization_options.index(st.session_state.parsed_spec) if st.session_state.parsed_spec in specialization_options else 0
             user_specialization = st.selectbox(
-                "Academic Specialization / Stream 🏛️",
+                "Specialization / Major",
                 specialization_options,
                 index=spec_idx,
                 key="gap_spec"
             )
             int_idx = interest_options.index(st.session_state.parsed_int) if st.session_state.parsed_int in interest_options else 0
             user_interest = st.selectbox(
-                "Primary Professional Interest 💡",
+                "Primary Interest",
                 interest_options,
                 index=int_idx,
                 key="gap_int"
             )
 
-        # Pre-select detected skills from resume
         default_skills = [s for s in st.session_state.parsed_skills if s in known_skills]
         user_skills = st.multiselect(
-            "Select Your Current Skills & Tools 🛠️",
+            "Current Skills & Tooling",
             known_skills,
             default=default_skills,
             key="gap_skills",
-            placeholder="Search and select your skills (e.g. Python, SQL, Communication...)"
+            placeholder="Select all known skills..."
         )
 
-    st.write("")
-    run_btn = st.button("⚡ Run AI Readiness & Gap Analysis", type="primary", use_container_width=True)
+        st.write("")
+        run_btn = st.button("Evaluate Role Readiness", type="primary", use_container_width=True)
 
     if run_btn:
         if not user_skills:
-            st.warning("⚠️ Please select or upload at least one skill to compute your readiness profile.")
+            st.warning("Please select or upload at least one skill to compute your readiness profile.")
         else:
             student_input = prepare_student_input(
                 user_education, user_specialization, user_interest, user_skills
             )
 
-            # ML Probability
             target_class_idx = list(final_knn.classes_).index(target_role)
             if lr_model is not None:
                 lr_probs = lr_model.predict_proba(student_input)[0]
@@ -450,7 +509,6 @@ with tab1:
                 knn_probs = final_knn.predict_proba(student_input)[0]
                 model_fit_score = knn_probs[target_class_idx]
 
-            # Role Profile & Qualifications
             role_profiles, edu_ranks = get_role_full_profiles()
             target_profile = role_profiles.get(target_role, {})
             benchmark_skills = target_profile.get("benchmark_skills", role_skill_importance.get(target_role, []))
@@ -500,113 +558,103 @@ with tab1:
             score_col1, score_col2 = st.columns([1, 2])
             with score_col1:
                 st.metric(
-                    label=f"Readiness Score for {target_role}",
+                    label=f"Readiness Score: {target_role}",
                     value=f"{final_fit_pct}%",
-                    help="Synthesized from skill overlap, degree eligibility, and logistic regression probability."
+                    help="Weighted index: 50% Skill Alignment + 25% Degree Level + 25% Model Class Probability"
                 )
             with score_col2:
                 if final_fit_pct >= 75:
-                    st.success("🟢 **High Match:** Excellent alignment! You satisfy both foundational degree standards and primary skill requirements.")
+                    st.success("🟢 **High Match:** Profile strongly aligns with benchmark standards for this role.")
                 elif final_fit_pct >= 45:
-                    st.warning("🟡 **Moderate Match:** Moderate potential. You have foundational skills but lack specific essential tools or specialization depth.")
+                    st.warning("🟡 **Moderate Match:** Core foundation is present; critical tool proficiencies are still needed.")
                 else:
-                    st.error("🔴 **Developing Match:** Substantial gap. Foundational education upgrade or extensive multi-skill training required.")
+                    st.error("🔴 **Low Match:** Significant divergence in formal academic requirements or technical competencies.")
 
             st.progress(float(final_fit_pct / 100.0))
 
-            # Academic Gate / Notice
+            # Academic Qualification Alerts
             if edu_gap or not spec_match or spec_doubt:
-                st.markdown("#### 🎓 Academic & Degree Qualification Gaps")
+                st.markdown("##### Academic Eligibility Diagnostics")
                 g1, g2 = st.columns(2)
                 with g1:
                     if edu_gap:
                         st.error(
-                            f"⚠️ **Degree Level Upgrade Required:**\n\n"
-                            f"• Your current level is **{user_education}**.\n"
-                            f"• Industry standards typically require: **{', '.join(required_edus)}**."
+                            f"**Degree Upgrade Required:**\n\n"
+                            f"Current: **{user_education}** | Industry Minimum: **{', '.join(required_edus)}**"
                         )
                     else:
-                        st.success(f"✅ Your degree level (**{user_education}**) meets the entry standard.")
+                        st.success(f"Degree level satisfies the minimum role requirement.")
                 with g2:
                     if spec_doubt:
                         st.warning(
-                            f"⚠️ **Pre-College Specialization:**\n\n"
-                            f"• **{user_specialization}** under **{user_education}** is not recognized as a collegiate degree major.\n"
-                            f"• Standard roles require undergraduate degrees in majors like: **{', '.join(typical_specs) if typical_specs else 'Engineering / Computer Science'}**."
+                            f"**Pre-College Major:**\n\n"
+                            f"**{user_specialization}** under **{user_education}** does not fulfill the undergraduate degree requirement (**{', '.join(typical_specs) if typical_specs else 'Engineering / Computing'}**)."
                         )
                     elif not spec_match and typical_specs:
                         st.info(
-                            f"💡 **Specialization Alignment:**\n\n"
-                            f"• Your field: **{user_specialization}**.\n"
-                            f"• Primary majors: **{', '.join(typical_specs)}**."
+                            f"**Specialization Alignment:**\n\n"
+                            f"Current: **{user_specialization}** | Common Majors: **{', '.join(typical_specs)}**"
                         )
                     else:
-                        st.success(f"✅ Specialization (**{user_specialization}**) is directly aligned.")
+                        st.success("Specialization is aligned with industry benchmarks.")
 
             has_severe_academic_gap = edu_gap and spec_doubt
 
             if has_severe_academic_gap:
-                st.markdown("""
-                <div style="background: rgba(239, 68, 68, 0.08); border-left: 4px solid #EF4444; border-radius: 8px; padding: 16px 20px; margin: 16px 0;">
-                    <h4 style="color:#EF4444; margin-top:0;">🛑 Prerequisite Academic Eligibility Required</h4>
-                    <p style="margin-bottom:0;">Because your current qualification level is pre-collegiate, you first need to obtain an accredited undergraduate degree (e.g. B.Tech / B.Sc / BCA) before professional technical roadmaps and career transitions can be evaluated.</p>
-                </div>
-                """, unsafe_allow_html=True)
+                st.info(
+                    "🛑 **Prerequisite Notice:** Because your current qualification level is pre-collegiate, "
+                    f"you must first complete an accredited undergraduate program (such as {', '.join(required_edus)}) "
+                    "before technical gap analysis can be evaluated."
+                )
             else:
-                # Skill Gap Pills
-                st.markdown("#### 🧩 Skill Coverage Breakdown")
+                st.markdown("##### Skill Diagnostics")
                 sk_col1, sk_col2 = st.columns(2)
                 with sk_col1:
-                    st.markdown("**✅ Acquired Benchmark Skills:**")
+                    st.caption("Acquired Benchmark Skills")
                     if matched_skills:
-                        badges_html = "".join([f'<span class="badge-matched">✓ {s}</span>' for s in matched_skills])
-                        st.markdown(badges_html, unsafe_allow_html=True)
+                        matched_html = "".join([f'<span class="skill-chip-matched">✓ {s}</span>' for s in matched_skills])
+                        st.markdown(matched_html, unsafe_allow_html=True)
                     else:
-                        st.info("No direct overlap with this role's core benchmark skills yet.")
+                        st.caption("No direct overlap with core benchmark requirements.")
 
                     other_skills = [s for s in user_skills if s not in benchmark_set]
                     if other_skills:
                         st.write("")
-                        st.caption("Additional background skills: " + ", ".join(other_skills))
+                        st.caption("Additional Skills: " + ", ".join(other_skills))
 
                 with sk_col2:
-                    st.markdown("**⚠️ Critical Skills to Acquire:**")
+                    st.caption("Identified Skill Gaps (High Priority)")
                     if missing_skills:
-                        badges_html = "".join([f'<span class="badge-missing">✕ {s}</span>' for s in missing_skills[:5]])
+                        missing_html = "".join([f'<span class="skill-chip-missing">✕ {s}</span>' for s in missing_skills[:5]])
                         if len(missing_skills) > 5:
-                            badges_html += "".join([f'<span class="badge-secondary">{s}</span>' for s in missing_skills[5:8]])
-                        st.markdown(badges_html, unsafe_allow_html=True)
+                            missing_html += "".join([f'<span class="skill-chip-secondary">{s}</span>' for s in missing_skills[5:8]])
+                        st.markdown(missing_html, unsafe_allow_html=True)
                     else:
-                        st.success("🎉 Outstanding! You cover all primary benchmark competencies.")
+                        st.caption("All primary competencies satisfied.")
 
-                # Action Plan Roadmap
                 if missing_skills:
-                    st.markdown("#### 🗺️ Recommended Upskilling Roadmap")
+                    st.write("")
                     p1 = missing_skills[:2]
                     p2 = missing_skills[2:4] if len(missing_skills) > 2 else []
-                    with st.expander("👉 Expand to View Your Phased Action Plan", expanded=True):
-                        st.markdown(f"**Phase 1: High-Impact Core Competencies (Weeks 1–6)**")
-                        st.markdown(f"Focus deeply on hands-on project implementation covering: **{', '.join(p1)}**.")
+                    with st.expander("Recommended Upskilling Plan", expanded=False):
+                        st.markdown(f"**Phase 1 (Months 1–2):** Focus on hands-on project implementation covering: **{', '.join(p1)}**.")
                         if p2:
-                            st.markdown(f"**Phase 2: Advanced Tooling & Domain Integration (Weeks 7–12)**")
-                            st.markdown(f"Level up with industry standard workflows in: **{', '.join(p2)}** to push your role readiness above 80%.")
+                            st.markdown(f"**Phase 2 (Months 3–4):** Build production-ready workflows with: **{', '.join(p2)}**.")
 
-                # Fallback Cards
                 st.markdown("---")
-                st.markdown("#### 💼 Alternative Roles You Match Today")
-                st.caption(f"While you bridge your skill gaps for **{target_role}**, here are roles your current profile is already most competitive for:")
+                st.markdown("##### Alternative Career Matches (Based on Current Skills)")
 
                 fallback_recs = get_top3_recommendations(final_knn, student_input)
                 f_c1, f_c2, f_c3 = st.columns(3)
-                medals = ["🥇", "🥈", "🥉"]
+                ranks = ["Primary Match", "Secondary Match", "Tertiary Match"]
                 cols = [f_c1, f_c2, f_c3]
                 for idx, (role, score) in enumerate(fallback_recs):
                     with cols[idx]:
                         st.markdown(f"""
-                        <div class="rec-card">
-                            <div class="rec-badge">{medals[idx]}</div>
-                            <div class="rec-role">{role}</div>
-                            <div class="rec-score">{score*100:.1f}% Match</div>
+                        <div class="career-result-card">
+                            <div class="career-rank">{ranks[idx]}</div>
+                            <div class="career-name">{role}</div>
+                            <div class="career-match-bar">{score*100:.1f}% Match</div>
                         </div>
                         """, unsafe_allow_html=True)
 
@@ -614,105 +662,79 @@ with tab1:
 # TAB 2: Career Exploration (KNN)
 # ==================================================
 with tab2:
-    st.markdown("### 🔍 Career Exploration Engine (KNN)")
-    st.caption("Don't have a specific target role yet? Upload your resume or select your background to identify best-fit careers.")
-
-    with st.expander("📄 Optional: Auto-Fill with Resume (PDF or TXT)"):
-        uploaded_resume_exp = st.file_uploader(
-            "Upload resume to extract qualifications and skills",
-            type=["pdf", "txt"],
-            key="resume_uploader_exp"
-        )
-        if uploaded_resume_exp is not None:
-            r_text = extract_text_from_file(uploaded_resume_exp)
-            if r_text:
-                e_edu, e_spec, e_int, e_sk = parse_resume_content(r_text)
-                if e_edu: st.session_state.parsed_edu = e_edu
-                if e_spec: st.session_state.parsed_spec = e_spec
-                if e_int: st.session_state.parsed_int = e_int
-                if e_sk: st.session_state.parsed_skills = e_sk
-                st.success(f"Extracted {len(e_sk)} skills and education: {e_edu}")
+    st.markdown("#### Peer Profile Career Discovery")
+    st.caption("Instance-based recommendation engine matching your attributes against verified student and professional trajectories.")
 
     exp_col1, exp_col2 = st.columns(2)
     with exp_col1:
         e_edu_idx = education_options.index(st.session_state.parsed_edu) if st.session_state.parsed_edu in education_options else 0
-        e_education = st.selectbox("Education Level", education_options, index=e_edu_idx, key="exp_edu")
+        e_education = st.selectbox("Education", education_options, index=e_edu_idx, key="exp_edu")
         e_spec_idx = specialization_options.index(st.session_state.parsed_spec) if st.session_state.parsed_spec in specialization_options else 0
         e_specialization = st.selectbox("Specialization", specialization_options, index=e_spec_idx, key="exp_spec")
     with exp_col2:
         e_int_idx = interest_options.index(st.session_state.parsed_int) if st.session_state.parsed_int in interest_options else 0
-        e_interest = st.selectbox("Primary Interest", interest_options, index=e_int_idx, key="exp_int")
+        e_interest = st.selectbox("Interest", interest_options, index=e_int_idx, key="exp_int")
         default_exp_skills = [s for s in st.session_state.parsed_skills if s in known_skills]
-        e_skills = st.multiselect("Select Your Skills", known_skills, default=default_exp_skills, key="exp_skills")
+        e_skills = st.multiselect("Skills", known_skills, default=default_exp_skills, key="exp_skills")
 
-    if st.button("🚀 Discover My Best-Fit Careers", type="primary", use_container_width=True):
+    if st.button("Discover Matching Roles", type="primary"):
         if not e_skills:
-            st.warning("⚠️ Please select or upload at least one skill to discover matching careers.")
+            st.warning("Please select at least one skill.")
         else:
             s_input = prepare_student_input(e_education, e_specialization, e_interest, e_skills)
             recs = get_top3_recommendations(final_knn, s_input)
 
-            st.success("🎉 Matching profiles found successfully!")
-            
+            st.write("")
             e_c1, e_c2, e_c3 = st.columns(3)
-            medals = ["🥇", "🥈", "🥉"]
+            ranks = ["Top Recommendation", "Runner-Up Match", "Alternative Match"]
             for idx, (role, score) in enumerate(recs):
                 with [e_c1, e_c2, e_c3][idx]:
                     st.markdown(f"""
-                    <div class="rec-card">
-                        <div class="rec-badge">{medals[idx]}</div>
-                        <div class="rec-role">{role}</div>
-                        <div class="rec-score">{score*100:.1f}%</div>
-                        <p style="color:#94A3B8; font-size:0.85rem; margin-top:8px;">Peer Confidence Score</p>
+                    <div class="career-result-card">
+                        <div class="career-rank">{ranks[idx]}</div>
+                        <div class="career-name">{role}</div>
+                        <div class="career-match-bar">{score*100:.1f}%</div>
+                        <div style="color:#64748B; font-size:0.8rem; margin-top:4px;">KNN Confidence</div>
                     </div>
                     """, unsafe_allow_html=True)
-
-            st.write("")
-            summary_df = pd.DataFrame({
-                "Rank": ["1", "2", "3"],
-                "Recommended Career": [r[0] for r in recs],
-                "Confidence Score": [f"{r[1]*100:.2f}%" for r in recs]
-            })
-            st.dataframe(summary_df, use_container_width=True, hide_index=True)
 
 # ==================================================
 # TAB 3: ESCO Taxonomy Explorer
 # ==================================================
 with tab3:
-    st.markdown("### 📚 European Skills & Occupations (ESCO) Taxonomy Explorer")
-    st.caption("Explore verified industry standards, essential requirements, and optional competencies from 3,000+ official European Commission profiles.")
+    st.markdown("#### European Skills, Competences and Occupations (ESCO)")
+    st.caption("Standardized ontology from the European Commission indexing 3,000+ professions and verified skills.")
 
     if esco_matrix:
-        search_query = st.text_input("🔍 Search occupational standards (e.g. 'data', 'developer', 'engineer', 'manager'):", "data")
+        search_query = st.text_input("Filter Occupations (e.g. 'software', 'analyst', 'manager'):", "data")
         filtered_roles = [r for r in esco_matrix.keys() if search_query.lower() in r.lower()]
 
         if filtered_roles:
-            selected_esco_role = st.selectbox("Select Standard Role to Inspect", filtered_roles[:60])
+            selected_esco_role = st.selectbox("Select Occupation", filtered_roles[:60])
             role_data = esco_matrix[selected_esco_role]
             
-            st.markdown(f"#### 📋 {selected_esco_role.title()}")
-            st.markdown(f"*{role_data.get('description', 'No description available.')}*")
+            st.markdown(f"**Description:** {role_data.get('description', 'N/A')}")
 
             e_col, o_col = st.columns(2)
             with e_col:
-                st.markdown("**⚡ Essential Skills (Mandatory Standards):**")
-                ess_badges = "".join([f'<span class="badge-matched">{sk}</span>' for sk in role_data.get("essential_skills", [])[:14]])
-                st.markdown(ess_badges, unsafe_allow_html=True)
+                st.caption("Essential Skills (Mandatory)")
+                ess_html = "".join([f'<span class="skill-chip-matched">{sk}</span>' for sk in role_data.get("essential_skills", [])[:14]])
+                st.markdown(ess_html, unsafe_allow_html=True)
             with o_col:
-                st.markdown("**💡 Optional / Good-to-Have Competencies:**")
-                opt_badges = "".join([f'<span class="badge-secondary">{sk}</span>' for sk in role_data.get("optional_skills", [])[:14]])
-                st.markdown(opt_badges, unsafe_allow_html=True)
+                st.caption("Optional Competencies (Bonus)")
+                opt_html = "".join([f'<span class="skill-chip-secondary">{sk}</span>' for sk in role_data.get("optional_skills", [])[:14]])
+                st.markdown(opt_html, unsafe_allow_html=True)
         else:
-            st.info("No matching occupations found in the ESCO taxonomy.")
+            st.info("No matching occupations found.")
     else:
-        st.info("ESCO Skill Matrix is being indexed.")
+        st.info("ESCO matrix is being indexed.")
 
 # ==================================================
 # TAB 4: Model Benchmarks & Metrics
 # ==================================================
 with tab4:
-    st.markdown("### 📈 Capstone Model Benchmarking & Statistical Evaluation")
-    st.caption("Empirical performance comparison of KNN, Logistic Regression, and Random Forest on an 80/20 stratified test split across 55 classes.")
+    st.markdown("#### Empirical Model Benchmarking & Statistical Evaluation")
+    st.caption("Model performance comparison across 55 discrete career classes evaluated on an 80/20 stratified test set.")
 
     metrics_data = load_evaluation_metrics()
     if metrics_data:
@@ -721,25 +743,25 @@ with tab4:
             st.metric(
                 label="KNN Top-3 Coverage",
                 value="67.33%",
-                help="Proportion of test cases where the true career was among KNN's top 3 suggestions."
+                help="Baseline instance-based recommendation coverage."
             )
         with m_col2:
             st.metric(
                 label="Logistic Regression Top-3",
                 value="98.67%",
-                delta="+31.34% vs KNN",
-                help="Calibrated multi-class probability coverage."
+                delta="+31.34%",
+                help="Calibrated probability ranking coverage."
             )
         with m_col3:
             st.metric(
                 label="Random Forest Top-3",
                 value="99.33%",
-                delta="+32.00% vs KNN",
+                delta="+32.00%",
                 help="Ensemble decision tree top 3 coverage."
             )
 
         st.markdown("---")
-        st.markdown("#### 📊 Multi-Class Evaluation Table")
+        st.markdown("##### Multi-Class Performance Comparison")
         metric_df = pd.DataFrame(metrics_data["benchmark_table"])
         display_cols = [
             "Algorithm", "Top-3 Coverage", "Accuracy", 
@@ -748,16 +770,16 @@ with tab4:
         st.dataframe(metric_df[display_cols], use_container_width=True, hide_index=True)
 
         st.info(
-            "💡 **Statistical Evaluation Justification:** In multi-class career recommendation across 55 distinct paths, "
-            "exact single-label accuracy penalizes overlapping valid careers. **Top-3 Coverage (99.33%)** scientifically verifies "
-            "that the ensemble model captures the true target path within the top 3 recommendations."
+            "💡 **Methodological Note:** In high-dimensional career classification (55 discrete professions), "
+            "rigid exact-label accuracy penalizes semantically valid alternative roles. Top-3 Coverage (99.33%) "
+            "empirically verifies that the ensemble models surface the appropriate career trajectory in the top three ranks."
         )
 
         st.markdown("---")
-        st.markdown("#### 🌲 Random Forest Gini Feature Importance (Top Competencies)")
+        st.markdown("##### Key Technical Competency Drivers (Gini Importance)")
         feat_df = pd.DataFrame(metrics_data["top_features"])
         feat_df.columns = ["Skill / Competency", "Relative Importance (%)"]
         st.dataframe(feat_df, use_container_width=True, hide_index=True)
 
 st.divider()
-st.caption("Drishti (दृष्टि) • Capstone Project • Powered by Multi-Class ML & ESCO Taxonomy")
+st.caption("Drishti • Institutional Career Intelligence Engine • Capstone Project")
