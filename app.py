@@ -4,15 +4,17 @@ import numpy as np
 import joblib
 import os
 import json
+import re
+from pypdf import PdfReader
 
 # --------------------------------------------------
 # Page Configuration & Professional Styling
 # --------------------------------------------------
 st.set_page_config(
-    page_title="CareerMatch Pro • AI Career & Readiness Engine",
-    page_icon="🎯",
+    page_title="Drishti • AI Career & Readiness Engine",
+    page_icon="👁️",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # Custom CSS for modern glassmorphism, responsive cards, polished typography & pill badges
@@ -121,6 +123,15 @@ st.markdown("""
         font-weight: 800;
     }
 
+    /* Upload Box */
+    .upload-container {
+        border: 2px dashed rgba(99, 102, 241, 0.4);
+        background: rgba(15, 23, 42, 0.5);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
     /* Tabs styling */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
@@ -129,15 +140,6 @@ st.markdown("""
         border-radius: 8px 8px 0px 0px;
         padding: 10px 20px;
         font-weight: 600;
-    }
-
-    /* Alert boxes */
-    .gatekeeper-box {
-        background: rgba(239, 68, 68, 0.08);
-        border-left: 4px solid #EF4444;
-        border-radius: 8px;
-        padding: 16px 20px;
-        margin: 16px 0;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -263,38 +265,73 @@ def load_evaluation_metrics():
     return None
 
 # --------------------------------------------------
-# Sidebar: System Stats & Quick Info
+# Resume Parsing Logic
 # --------------------------------------------------
-with st.sidebar:
-    st.image("https://img.icons8.com/fluency/96/compass.png", width=64)
-    st.markdown("### 🎯 **CareerMatch Pro**")
-    st.caption("AI-Powered Career Intelligence & Upskilling Engine")
-    
-    st.markdown("---")
-    st.markdown("**🔬 ML Engine Architecture:**")
-    st.markdown("• **KNN:** Instance-based neighbor voting")
-    st.markdown("• **Logistic Regression:** Class fit probability")
-    st.markdown("• **Random Forest:** Role skill benchmarking")
-    st.markdown("• **ESCO Ontology:** 3,000+ EU standards")
-    
-    st.markdown("---")
-    st.markdown("**📊 Dataset Specs:**")
-    st.markdown("- **Classes:** 55 Career Paths")
-    st.markdown("- **Taxonomy:** 13,800+ Skills mapped")
-    st.markdown("- **Validation:** Stratified 80/20 Test")
+def extract_text_from_file(uploaded_file):
+    text = ""
+    try:
+        if uploaded_file.name.endswith(".pdf"):
+            pdf = PdfReader(uploaded_file)
+            for page in pdf.pages:
+                extracted = page.extract_text()
+                if extracted:
+                    text += extracted + "\n"
+        else:
+            text = uploaded_file.read().decode("utf-8", errors="ignore")
+    except Exception as e:
+        st.error(f"Error reading file: {e}")
+    return text
 
-    st.markdown("---")
-    st.caption("© 2026 CareerMatch Capstone Project")
+def parse_resume_content(text):
+    text_lower = text.lower()
+    
+    # 1. Detect Education Level
+    detected_edu = None
+    edu_priority = ["phd", "m.tech", "mca", "mba", "m.sc", "m.com", "b.tech", "bca", "b.sc", "bba", "b.com", "ba", "diploma", "12th", "10th"]
+    for edu in edu_priority:
+        # Match with word boundaries
+        pattern = r'\b' + re.escape(edu) + r'\b'
+        if re.search(pattern, text_lower):
+            # Map back to exact casing in education_options
+            for opt in education_options:
+                if opt.lower() == edu:
+                    detected_edu = opt
+                    break
+            if detected_edu:
+                break
+                
+    # 2. Detect Specialization
+    detected_spec = None
+    for spec in specialization_options:
+        spec_words = spec.lower().split()
+        if all(re.search(r'\b' + re.escape(w) + r'\b', text_lower) for w in spec_words):
+            detected_spec = spec
+            break
+
+    # 3. Detect Skills
+    detected_skills = []
+    for skill in known_skills:
+        skill_clean = skill.lower()
+        if re.search(r'\b' + re.escape(skill_clean) + r'\b', text_lower):
+            detected_skills.append(skill)
+
+    # 4. Detect Interest
+    detected_interest = None
+    for interest in interest_options:
+        if re.search(r'\b' + re.escape(interest.lower()) + r'\b', text_lower):
+            detected_interest = interest
+            break
+
+    return detected_edu, detected_spec, detected_interest, detected_skills
 
 # --------------------------------------------------
 # Hero Header
 # --------------------------------------------------
 st.markdown("""
 <div class="hero-container">
-    <div class="hero-title">CareerMatch Pro</div>
+    <div class="hero-title">👁️ Drishti (दृष्टि)</div>
     <div class="hero-subtitle">
-        Bridging the gap between student competencies and modern industry demands using 
-        Multi-Class Machine Learning and the European Skills & Occupations (ESCO) framework.
+        AI-Powered Career Intelligence, Resume Parser, Readiness Evaluation & Skill Gap Navigation Platform.
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -309,12 +346,47 @@ tab1, tab2, tab3, tab4 = st.tabs([
     "📈 Model Evaluation & Benchmarks"
 ])
 
+# Initialize session state for pre-filling inputs from resume
+if "parsed_edu" not in st.session_state:
+    st.session_state.parsed_edu = education_options[0]
+if "parsed_spec" not in st.session_state:
+    st.session_state.parsed_spec = specialization_options[0]
+if "parsed_int" not in st.session_state:
+    st.session_state.parsed_int = interest_options[0]
+if "parsed_skills" not in st.session_state:
+    st.session_state.parsed_skills = []
+
 # ==================================================
 # TAB 1: Target Role & Skill Gap Analysis
 # ==================================================
 with tab1:
     st.markdown("### 🎯 Assess Your Readiness for a Target Career")
-    st.caption("Select your dream profession and evaluate your qualifications, skill coverage, and immediate fallback roles.")
+    st.caption("Upload your resume for instant auto-filling, or manually configure your profile to evaluate career readiness.")
+
+    # Resume Upload Section
+    with st.expander("📄 Optional: Upload Resume to Auto-Fill Profile (PDF or TXT)", expanded=True):
+        uploaded_resume = st.file_uploader(
+            "Upload your resume to automatically extract your qualification, specialization, and skills",
+            type=["pdf", "txt"],
+            key="resume_uploader_gap"
+        )
+        if uploaded_resume is not None:
+            resume_text = extract_text_from_file(uploaded_resume)
+            if resume_text:
+                d_edu, d_spec, d_int, d_skills = parse_resume_content(resume_text)
+                if d_edu: st.session_state.parsed_edu = d_edu
+                if d_spec: st.session_state.parsed_spec = d_spec
+                if d_int: st.session_state.parsed_int = d_int
+                if d_skills: st.session_state.parsed_skills = d_skills
+                
+                st.success(
+                    f"✅ **Resume Parsed Successfully!** "
+                    f"Detected: Degree = **{d_edu or 'Not Found'}**, Major = **{d_spec or 'Not Found'}**, Skills = **{len(d_skills)} skills found**."
+                )
+                if d_skills:
+                    st.write("Identified Skills: " + ", ".join([f"`{s}`" for s in d_skills]))
+
+    st.write("")
 
     with st.container():
         c_target, c_spec = st.columns(2)
@@ -324,26 +396,36 @@ with tab1:
                 available_roles,
                 help="Select the exact role you are aspiring to reach."
             )
+            # Default to parsed_edu index
+            edu_idx = education_options.index(st.session_state.parsed_edu) if st.session_state.parsed_edu in education_options else 0
             user_education = st.selectbox(
                 "Highest Education Level 🎓",
                 education_options,
+                index=edu_idx,
                 key="gap_edu"
             )
         with c_spec:
+            spec_idx = specialization_options.index(st.session_state.parsed_spec) if st.session_state.parsed_spec in specialization_options else 0
             user_specialization = st.selectbox(
                 "Academic Specialization / Stream 🏛️",
                 specialization_options,
+                index=spec_idx,
                 key="gap_spec"
             )
+            int_idx = interest_options.index(st.session_state.parsed_int) if st.session_state.parsed_int in interest_options else 0
             user_interest = st.selectbox(
                 "Primary Professional Interest 💡",
                 interest_options,
+                index=int_idx,
                 key="gap_int"
             )
 
+        # Pre-select detected skills from resume
+        default_skills = [s for s in st.session_state.parsed_skills if s in known_skills]
         user_skills = st.multiselect(
             "Select Your Current Skills & Tools 🛠️",
             known_skills,
+            default=default_skills,
             key="gap_skills",
             placeholder="Search and select your skills (e.g. Python, SQL, Communication...)"
         )
@@ -353,7 +435,7 @@ with tab1:
 
     if run_btn:
         if not user_skills:
-            st.warning("⚠️ Please select at least one skill to compute your readiness profile.")
+            st.warning("⚠️ Please select or upload at least one skill to compute your readiness profile.")
         else:
             student_input = prepare_student_input(
                 user_education, user_specialization, user_interest, user_skills
@@ -465,7 +547,7 @@ with tab1:
 
             if has_severe_academic_gap:
                 st.markdown("""
-                <div class="gatekeeper-box">
+                <div style="background: rgba(239, 68, 68, 0.08); border-left: 4px solid #EF4444; border-radius: 8px; padding: 16px 20px; margin: 16px 0;">
                     <h4 style="color:#EF4444; margin-top:0;">🛑 Prerequisite Academic Eligibility Required</h4>
                     <p style="margin-bottom:0;">Because your current qualification level is pre-collegiate, you first need to obtain an accredited undergraduate degree (e.g. B.Tech / B.Sc / BCA) before professional technical roadmaps and career transitions can be evaluated.</p>
                 </div>
@@ -533,19 +615,39 @@ with tab1:
 # ==================================================
 with tab2:
     st.markdown("### 🔍 Career Exploration Engine (KNN)")
-    st.caption("Don't have a specific target role yet? Let our K-Nearest Neighbors classifier identify careers matching your peer profile.")
+    st.caption("Don't have a specific target role yet? Upload your resume or select your background to identify best-fit careers.")
+
+    with st.expander("📄 Optional: Auto-Fill with Resume (PDF or TXT)"):
+        uploaded_resume_exp = st.file_uploader(
+            "Upload resume to extract qualifications and skills",
+            type=["pdf", "txt"],
+            key="resume_uploader_exp"
+        )
+        if uploaded_resume_exp is not None:
+            r_text = extract_text_from_file(uploaded_resume_exp)
+            if r_text:
+                e_edu, e_spec, e_int, e_sk = parse_resume_content(r_text)
+                if e_edu: st.session_state.parsed_edu = e_edu
+                if e_spec: st.session_state.parsed_spec = e_spec
+                if e_int: st.session_state.parsed_int = e_int
+                if e_sk: st.session_state.parsed_skills = e_sk
+                st.success(f"Extracted {len(e_sk)} skills and education: {e_edu}")
 
     exp_col1, exp_col2 = st.columns(2)
     with exp_col1:
-        e_education = st.selectbox("Education Level", education_options, key="exp_edu")
-        e_specialization = st.selectbox("Specialization", specialization_options, key="exp_spec")
+        e_edu_idx = education_options.index(st.session_state.parsed_edu) if st.session_state.parsed_edu in education_options else 0
+        e_education = st.selectbox("Education Level", education_options, index=e_edu_idx, key="exp_edu")
+        e_spec_idx = specialization_options.index(st.session_state.parsed_spec) if st.session_state.parsed_spec in specialization_options else 0
+        e_specialization = st.selectbox("Specialization", specialization_options, index=e_spec_idx, key="exp_spec")
     with exp_col2:
-        e_interest = st.selectbox("Primary Interest", interest_options, key="exp_int")
-        e_skills = st.multiselect("Select Your Skills", known_skills, key="exp_skills")
+        e_int_idx = interest_options.index(st.session_state.parsed_int) if st.session_state.parsed_int in interest_options else 0
+        e_interest = st.selectbox("Primary Interest", interest_options, index=e_int_idx, key="exp_int")
+        default_exp_skills = [s for s in st.session_state.parsed_skills if s in known_skills]
+        e_skills = st.multiselect("Select Your Skills", known_skills, default=default_exp_skills, key="exp_skills")
 
     if st.button("🚀 Discover My Best-Fit Careers", type="primary", use_container_width=True):
         if not e_skills:
-            st.warning("⚠️ Please select at least one skill to discover matching careers.")
+            st.warning("⚠️ Please select or upload at least one skill to discover matching careers.")
         else:
             s_input = prepare_student_input(e_education, e_specialization, e_interest, e_skills)
             recs = get_top3_recommendations(final_knn, s_input)
@@ -658,4 +760,4 @@ with tab4:
         st.dataframe(feat_df, use_container_width=True, hide_index=True)
 
 st.divider()
-st.caption("CareerMatch Pro • Capstone Edition • Engineered with Streamlit, Scikit-Learn & ESCO Taxonomy")
+st.caption("Drishti (दृष्टि) • Capstone Project • Powered by Multi-Class ML & ESCO Taxonomy")
