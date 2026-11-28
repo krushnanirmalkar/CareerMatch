@@ -303,65 +303,76 @@ with tab1:
                     else:
                         st.success(f"✅ Your specialization (**{user_specialization}**) is directly aligned with this role.")
 
-            # Display Skills Breakdown
-            st.markdown("### 🧩 Skill Gap Analysis")
-            sc1, sc2 = st.columns(2)
-            with sc1:
-                st.markdown("#### ✅ Skills You Have")
-                if matched_skills:
-                    for s in matched_skills:
-                        st.markdown(f"- 🟢 **{s}** *(Aligned with role)*")
-                else:
-                    st.info("None of your selected skills directly overlap with this role's top benchmark skills.")
-                
-                # Show extra skills user has
-                other_skills = [s for s in user_skills if s not in benchmark_set]
-                if other_skills:
-                    st.caption("Additional skills: " + ", ".join(other_skills))
+            # If severe degree and specialization gap exists (e.g. 10th/12th applying for advanced roles),
+            # skill-level roadmap and current role matching are irrelevant until basic academic eligibility is met.
+            has_severe_academic_gap = edu_gap and spec_doubt
 
-            with sc2:
-                st.markdown("#### ⚠️ Critical Skills to Acquire")
+            if has_severe_academic_gap:
+                st.info(
+                    "🛑 **Prerequisite Academic Eligibility Required First:**\n\n"
+                    f"Because your current qualification level is **{user_education}**, you first need to obtain a relevant undergraduate degree "
+                    f"(such as **{', '.join(required_edus)}**) before focusing on professional skill gaps or role transitions for this career track."
+                )
+            else:
+                # Display Skills Breakdown
+                st.markdown("### 🧩 Skill Gap Analysis")
+                sc1, sc2 = st.columns(2)
+                with sc1:
+                    st.markdown("#### ✅ Skills You Have")
+                    if matched_skills:
+                        for s in matched_skills:
+                            st.markdown(f"- 🟢 **{s}** *(Aligned with role)*")
+                    else:
+                        st.info("None of your selected skills directly overlap with this role's top benchmark skills.")
+                    
+                    # Show extra skills user has
+                    other_skills = [s for s in user_skills if s not in benchmark_set]
+                    if other_skills:
+                        st.caption("Additional skills: " + ", ".join(other_skills))
+
+                with sc2:
+                    st.markdown("#### ⚠️ Critical Skills to Acquire")
+                    if missing_skills:
+                        for s in missing_skills[:5]:
+                            st.markdown(f"- 🔴 **{s}** *(High Priority)*")
+                        if len(missing_skills) > 5:
+                            st.markdown(f"- ⚪ *Secondary: {', '.join(missing_skills[5:8])}*")
+                    else:
+                        st.success("🎉 You have covered all major benchmark skills for this role!")
+
+                # 3. Step-by-Step Learning Roadmap
                 if missing_skills:
-                    for s in missing_skills[:5]:
-                        st.markdown(f"- 🔴 **{s}** *(High Priority)*")
-                    if len(missing_skills) > 5:
-                        st.markdown(f"- ⚪ *Secondary: {', '.join(missing_skills[5:8])}*")
-                else:
-                    st.success("🎉 You have covered all major benchmark skills for this role!")
+                    st.markdown("### 🗺️ Recommended Action Plan")
+                    p1 = missing_skills[:2]
+                    p2 = missing_skills[2:4] if len(missing_skills) > 2 else []
+                    with st.expander("👉 View Your Customized Step-by-Step Upskilling Path", expanded=True):
+                        st.write(f"**Step 1: Master High-Impact Essentials (Next 4–6 Weeks)**")
+                        st.write(f"Prioritize building verifiable projects showcasing: **{', '.join(p1)}**.")
+                        if p2:
+                            st.write(f"**Step 2: Expand Specialized Competence (Weeks 7–12)**")
+                            st.write(f"Level up with: **{', '.join(p2)}** to reach >80% role readiness.")
 
-            # 3. Step-by-Step Learning Roadmap
-            if missing_skills:
-                st.markdown("### 🗺️ Recommended Action Plan")
-                p1 = missing_skills[:2]
-                p2 = missing_skills[2:4] if len(missing_skills) > 2 else []
-                with st.expander("👉 View Your Customized Step-by-Step Upskilling Path", expanded=True):
-                    st.write(f"**Step 1: Master High-Impact Essentials (Next 4–6 Weeks)**")
-                    st.write(f"Prioritize building verifiable projects showcasing: **{', '.join(p1)}**.")
-                    if p2:
-                        st.write(f"**Step 2: Expand Specialized Competence (Weeks 7–12)**")
-                        st.write(f"Level up with: **{', '.join(p2)}** to reach >80% role readiness.")
+                # 4. Immediate Fallback / Alternative Matching Roles
+                st.markdown("---")
+                st.markdown("### 💼 Roles You Fit With Your Current Skills Right Now")
+                st.write(
+                    f"*While you bridge your skill gaps for **{target_role}**, here are the careers you are already most competitive for today:*"
+                )
 
-            # 4. Immediate Fallback / Alternative Matching Roles
-            st.markdown("---")
-            st.markdown("### 💼 Roles You Fit With Your Current Skills Right Now")
-            st.write(
-                f"*While you bridge your skill gaps for **{target_role}**, here are the careers you are already most competitive for today:*"
-            )
-
-            fallback_recs = get_top3_recommendations(final_knn, student_input)
-            f_col1, f_col2, f_col3 = st.columns(3)
-            medals = ["🥇", "🥈", "🥉"]
-            for idx, (role, score) in enumerate(fallback_recs):
-                with [f_col1, f_col2, f_col3][idx]:
-                    st.markdown(
-                        f"""
-                        <div style="padding:15px; border-radius:10px; border:1px solid #4F46E5; background-color:rgba(79, 70, 229, 0.05); text-align:center;">
-                            <h3 style="margin-bottom:5px;">{medals[idx]} {role}</h3>
-                            <h4 style="color:#4F46E5; margin-top:0;">{score*100:.1f}% Match</h4>
-                        </div>
-                        """,
-                        unsafe_allow_html=True
-                    )
+                fallback_recs = get_top3_recommendations(final_knn, student_input)
+                f_col1, f_col2, f_col3 = st.columns(3)
+                medals = ["🥇", "🥈", "🥉"]
+                for idx, (role, score) in enumerate(fallback_recs):
+                    with [f_col1, f_col2, f_col3][idx]:
+                        st.markdown(
+                            f"""
+                            <div style="padding:15px; border-radius:10px; border:1px solid #4F46E5; background-color:rgba(79, 70, 229, 0.05); text-align:center;">
+                                <h3 style="margin-bottom:5px;">{medals[idx]} {role}</h3>
+                                <h4 style="color:#4F46E5; margin-top:0;">{score*100:.1f}% Match</h4>
+                            </div>
+                            """,
+                            unsafe_allow_html=True
+                        )
 
 # ==================================================
 # TAB 2: Career Exploration (Existing KNN Model)
