@@ -1,0 +1,81 @@
+{
+  "benchmark_table": [
+    {
+      "Algorithm": "K-Nearest Neighbors (KNN)",
+      "Accuracy": "32.33%",
+      "Top-3 Coverage": "67.33%",
+      "Precision (Weighted)": "31.91%",
+      "Recall (Weighted)": "32.33%",
+      "F1-Score (Weighted)": "30.39%",
+      "raw_acc": 32.33,
+      "raw_top3": 67.33,
+      "raw_f1": 30.39
+    },
+    {
+      "Algorithm": "Logistic Regression",
+      "Accuracy": "35.67%",
+      "Top-3 Coverage": "98.67%",
+      "Precision (Weighted)": "32.82%",
+      "Recall (Weighted)": "35.67%",
+      "F1-Score (Weighted)": "33.13%",
+      "raw_acc": 35.67,
+      "raw_top3": 98.67,
+      "raw_f1": 33.13
+    },
+    {
+      "Algorithm": "Random Forest Classifier",
+      "Accuracy": "33.00%",
+      "Top-3 Coverage": "99.33%",
+      "Precision (Weighted)": "28.34%",
+      "Recall (Weighted)": "33.00%",
+      "F1-Score (Weighted)": "29.68%",
+      "raw_acc": 33.0,
+      "raw_top3": 99.33,
+      "raw_f1": 29.68
+    }
+  ],
+  "top_features": [
+    {
+      "skill": "Databases",
+      "importance": 1.02
+    },
+    {
+      "skill": "Patient Care",
+      "importance": 0.89
+    },
+    {
+      "skill": "Surgery",
+      "importance": 0.88
+    },
+    {
+      "skill": "Diagnosis",
+      "importance": 0.87
+    },
+    {
+      "skill": "Publication",
+      "importance": 0.84
+    },
+    {
+      "skill": "Data Analysis",
+      "importance": 0.81
+    },
+    {
+      "skill": "Web Development",
+      "importance": 0.68
+    },
+    {
+      "skill": "Research",
+      "importance": 0.63
+    },
+    {
+      "skill": "Communication",
+      "importance": 0.56
+    },
+    {
+      "skill": "Database Design",
+      "importance": 0.51
+    }
+  ],
+  "test_size": 300,
+  "total_classes": 55
+}
