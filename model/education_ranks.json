@@ -1,0 +1,22 @@
+{
+  "10th": 1,
+  "12th": 2,
+  "Diploma": 3,
+  "B.Com": 4,
+  "BA": 4,
+  "B.Sc": 4,
+  "BBA": 4,
+  "BCA": 4,
+  "B.Ed": 4,
+  "B.Des": 4,
+  "B.Tech": 4,
+  "MBBS": 5,
+  "M.Com": 5,
+  "MA": 5,
+  "M.Sc": 5,
+  "MBA": 5,
+  "MCA": 5,
+  "M.Ed": 5,
+  "M.Tech": 5,
+  "PhD": 6
+}

@@ -1,0 +1,1010 @@
+{
+  "Financial Analyst": {
+    "required_education": [
+      "B.Com"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Banking",
+      "Accounting",
+      "Finance"
+    ],
+    "benchmark_skills": [
+      "Communication",
+      "Tax Filing",
+      "Data Entry",
+      "Business Analytics",
+      "Tally",
+      "Excel",
+      "GST"
+    ]
+  },
+  "HR Specialist": {
+    "required_education": [
+      "MBA"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "HR",
+      "Operations",
+      "Marketing"
+    ],
+    "benchmark_skills": [
+      "Leadership",
+      "Strategy",
+      "Analytics",
+      "Planning",
+      "Communication"
+    ]
+  },
+  "System Analyst": {
+    "required_education": [
+      "BCA"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Computer Applications"
+    ],
+    "benchmark_skills": [
+      "Python",
+      "Web Development",
+      "Databases"
+    ]
+  },
+  "Journalist": {
+    "required_education": [
+      "BA"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "History",
+      "Political Science",
+      "Sociology"
+    ],
+    "benchmark_skills": [
+      "Writing",
+      "Communication",
+      "Research",
+      "Public Speaking"
+    ]
+  },
+  "Consultant": {
+    "required_education": [
+      "PhD"
+    ],
+    "min_edu_rank": 6,
+    "typical_specializations": [
+      "Science",
+      "Social Science",
+      "Engineering"
+    ],
+    "benchmark_skills": [
+      "Research",
+      "Data Analysis",
+      "Publication"
+    ]
+  },
+  "Tutor": {
+    "required_education": [
+      "B.Ed"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Mathematics",
+      "English",
+      "Education"
+    ],
+    "benchmark_skills": [
+      "Student Mentoring",
+      "Teaching",
+      "Curriculum Design"
+    ]
+  },
+  "Graphic Designer": {
+    "required_education": [
+      "B.Des"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Fashion",
+      "Animation",
+      "Graphic Design"
+    ],
+    "benchmark_skills": [
+      "Sketching",
+      "Visualization",
+      "Photoshop",
+      "Creativity",
+      "Branding"
+    ]
+  },
+  "Teacher": {
+    "required_education": [
+      "BA",
+      "B.Ed"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "English",
+      "Sociology",
+      "Mathematics"
+    ],
+    "benchmark_skills": [
+      "Writing",
+      "Communication",
+      "Research",
+      "Public Speaking",
+      "Teaching",
+      "Curriculum Design",
+      "Student Mentoring"
+    ]
+  },
+  "Content Writer": {
+    "required_education": [
+      "MA"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "History",
+      "Sociology",
+      "English"
+    ],
+    "benchmark_skills": [
+      "Teaching",
+      "Communication",
+      "Content Writing",
+      "Research"
+    ]
+  },
+  "Data Entry Operator": {
+    "required_education": [
+      "10th"
+    ],
+    "min_edu_rank": 1,
+    "typical_specializations": [
+      "General Studies",
+      "Science",
+      "Commerce"
+    ],
+    "benchmark_skills": [
+      "Customer Service",
+      "Teamwork",
+      "Basic Computer",
+      "Communication",
+      "Typing",
+      "Office Work"
+    ]
+  },
+  "Design Engineer": {
+    "required_education": [
+      "M.Tech"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Electronics",
+      "Structural Engineering",
+      "Computer Science"
+    ],
+    "benchmark_skills": [
+      "AI",
+      "Simulation",
+      "MATLAB",
+      "Design Optimization",
+      "Power Analysis",
+      "Python"
+    ]
+  },
+  "Lecturer": {
+    "required_education": [
+      "M.Sc",
+      "M.Ed",
+      "MA"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Education",
+      "Administration",
+      "History"
+    ],
+    "benchmark_skills": [
+      "Research",
+      "Assessment Design",
+      "Data Collection",
+      "Content Writing",
+      "Teaching",
+      "Communication",
+      "Analysis",
+      "Experimentation",
+      "Scientific Writing",
+      "Educational Planning",
+      "Management"
+    ]
+  },
+  "Editor": {
+    "required_education": [
+      "MA"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Sociology",
+      "History",
+      "English"
+    ],
+    "benchmark_skills": [
+      "Teaching",
+      "Communication",
+      "Content Writing",
+      "Research"
+    ]
+  },
+  "Manager": {
+    "required_education": [
+      "MBA"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Finance",
+      "Operations",
+      "HR"
+    ],
+    "benchmark_skills": [
+      "Planning",
+      "Communication",
+      "Leadership",
+      "Strategy",
+      "Analytics"
+    ]
+  },
+  "Finance Manager": {
+    "required_education": [
+      "M.Com"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Finance",
+      "Accounting",
+      "Taxation"
+    ],
+    "benchmark_skills": [
+      "Tax Management",
+      "Budgeting",
+      "Reporting",
+      "Advanced Excel",
+      "GST"
+    ]
+  },
+  "Business Analyst": {
+    "required_education": [
+      "BBA"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Management",
+      "Finance",
+      "Marketing"
+    ],
+    "benchmark_skills": [
+      "Communication",
+      "Sales",
+      "Negotiation",
+      "Team Management",
+      "Excel"
+    ]
+  },
+  "Marketing Executive": {
+    "required_education": [
+      "MBA"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "HR",
+      "Marketing",
+      "Operations"
+    ],
+    "benchmark_skills": [
+      "Planning",
+      "Communication",
+      "Leadership",
+      "Strategy",
+      "Analytics"
+    ]
+  },
+  "General Practitioner": {
+    "required_education": [
+      "MBBS"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Medicine"
+    ],
+    "benchmark_skills": [
+      "Diagnosis",
+      "Surgery",
+      "Patient Care"
+    ]
+  },
+  "Assistant Manager": {
+    "required_education": [
+      "BBA"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Management",
+      "Marketing",
+      "Finance"
+    ],
+    "benchmark_skills": [
+      "Communication",
+      "Sales",
+      "Negotiation",
+      "Team Management",
+      "Excel"
+    ]
+  },
+  "Junior Assistant": {
+    "required_education": [
+      "12th"
+    ],
+    "min_edu_rank": 2,
+    "typical_specializations": [
+      "Commerce",
+      "Humanities",
+      "Science"
+    ],
+    "benchmark_skills": [
+      "Excel",
+      "Communication",
+      "Basic Accounting",
+      "Data Entry",
+      "Typing",
+      "Customer Handling"
+    ]
+  },
+  "Data Scientist": {
+    "required_education": [
+      "MCA"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Information Systems",
+      "Computer Science"
+    ],
+    "benchmark_skills": [
+      "Programming",
+      "AI",
+      "Cloud",
+      "Database Design",
+      "Python"
+    ]
+  },
+  "Writer": {
+    "required_education": [
+      "BA"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "English",
+      "Political Science",
+      "History"
+    ],
+    "benchmark_skills": [
+      "Writing",
+      "Communication",
+      "Research",
+      "Public Speaking"
+    ]
+  },
+  "AI Engineer": {
+    "required_education": [
+      "M.Tech",
+      "MCA"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Computer Science",
+      "Information Systems",
+      "Structural Engineering"
+    ],
+    "benchmark_skills": [
+      "Python",
+      "AI",
+      "Database Design",
+      "Design Optimization",
+      "Power Analysis",
+      "Simulation",
+      "MATLAB",
+      "Programming",
+      "Cloud"
+    ]
+  },
+  "Receptionist": {
+    "required_education": [
+      "12th"
+    ],
+    "min_edu_rank": 2,
+    "typical_specializations": [
+      "Science",
+      "Commerce",
+      "Humanities"
+    ],
+    "benchmark_skills": [
+      "Basic Accounting",
+      "Data Entry",
+      "Excel",
+      "Communication",
+      "Typing",
+      "Customer Handling"
+    ]
+  },
+  "Academic Coordinator": {
+    "required_education": [
+      "M.Ed"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Education",
+      "Administration"
+    ],
+    "benchmark_skills": [
+      "Assessment Design",
+      "Educational Planning",
+      "Management"
+    ]
+  },
+  "Clerk": {
+    "required_education": [
+      "10th"
+    ],
+    "min_edu_rank": 1,
+    "typical_specializations": [
+      "Science",
+      "Commerce",
+      "General Studies"
+    ],
+    "benchmark_skills": [
+      "Basic Computer",
+      "Communication",
+      "Typing",
+      "Office Work",
+      "Customer Service",
+      "Teamwork"
+    ]
+  },
+  "Research Assistant": {
+    "required_education": [
+      "B.Sc"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Mathematics",
+      "Biology",
+      "Chemistry"
+    ],
+    "benchmark_skills": [
+      "Data Analysis",
+      "Experimentation",
+      "Observation",
+      "Recording",
+      "Research",
+      "Lab Work",
+      "Critical Thinking"
+    ]
+  },
+  "Customer Support Executive": {
+    "required_education": [
+      "12th"
+    ],
+    "min_edu_rank": 2,
+    "typical_specializations": [
+      "Commerce",
+      "Science",
+      "Humanities"
+    ],
+    "benchmark_skills": [
+      "Typing",
+      "Customer Handling",
+      "Basic Accounting",
+      "Data Entry",
+      "Excel",
+      "Communication"
+    ]
+  },
+  "Data Analyst": {
+    "required_education": [
+      "B.Sc"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Mathematics",
+      "Biology",
+      "Physics"
+    ],
+    "benchmark_skills": [
+      "Research",
+      "Lab Work",
+      "Critical Thinking",
+      "Observation",
+      "Recording",
+      "Data Analysis",
+      "Experimentation"
+    ]
+  },
+  "Junior Engineer": {
+    "required_education": [
+      "Diploma"
+    ],
+    "min_edu_rank": 3,
+    "typical_specializations": [
+      "Civil",
+      "Mechanical",
+      "Computer Applications"
+    ],
+    "benchmark_skills": [
+      "AutoCAD",
+      "Project Work",
+      "Maintenance",
+      "Troubleshooting",
+      "Basic Programming",
+      "Electrical Wiring",
+      "CAD"
+    ]
+  },
+  "Technician": {
+    "required_education": [
+      "Diploma"
+    ],
+    "min_edu_rank": 3,
+    "typical_specializations": [
+      "Electrical",
+      "Mechanical",
+      "Civil"
+    ],
+    "benchmark_skills": [
+      "AutoCAD",
+      "Project Work",
+      "Maintenance",
+      "Troubleshooting",
+      "Basic Programming",
+      "Electrical Wiring",
+      "CAD"
+    ]
+  },
+  "Senior Accountant": {
+    "required_education": [
+      "M.Com"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Accounting",
+      "Taxation",
+      "Finance"
+    ],
+    "benchmark_skills": [
+      "Tax Management",
+      "Budgeting",
+      "Reporting",
+      "Advanced Excel",
+      "GST"
+    ]
+  },
+  "AutoCAD Designer": {
+    "required_education": [
+      "Diploma"
+    ],
+    "min_edu_rank": 3,
+    "typical_specializations": [
+      "Civil",
+      "Electrical",
+      "Mechanical"
+    ],
+    "benchmark_skills": [
+      "Maintenance",
+      "Troubleshooting",
+      "AutoCAD",
+      "Project Work",
+      "Basic Programming",
+      "Electrical Wiring",
+      "CAD"
+    ]
+  },
+  "Research Scientist": {
+    "required_education": [
+      "M.Sc",
+      "PhD"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Chemistry",
+      "Mathematics",
+      "Biology"
+    ],
+    "benchmark_skills": [
+      "Research",
+      "Data Analysis",
+      "Publication",
+      "Analysis",
+      "Experimentation",
+      "Scientific Writing",
+      "Data Collection"
+    ]
+  },
+  "Software Architect": {
+    "required_education": [
+      "MCA"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Information Systems",
+      "Computer Science"
+    ],
+    "benchmark_skills": [
+      "Programming",
+      "AI",
+      "Cloud",
+      "Database Design",
+      "Python"
+    ]
+  },
+  "Software Developer": {
+    "required_education": [
+      "BCA"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Computer Applications"
+    ],
+    "benchmark_skills": [
+      "Python",
+      "Web Development",
+      "Databases"
+    ]
+  },
+  "Sales Assistant": {
+    "required_education": [
+      "10th"
+    ],
+    "min_edu_rank": 1,
+    "typical_specializations": [
+      "Science",
+      "General Studies",
+      "Commerce"
+    ],
+    "benchmark_skills": [
+      "Typing",
+      "Office Work",
+      "Customer Service",
+      "Teamwork",
+      "Basic Computer",
+      "Communication"
+    ]
+  },
+  "Web Developer": {
+    "required_education": [
+      "BCA"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Computer Applications"
+    ],
+    "benchmark_skills": [
+      "Python",
+      "Web Development",
+      "Databases"
+    ]
+  },
+  "Analyst": {
+    "required_education": [
+      "M.Sc"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Physics",
+      "Biology",
+      "Chemistry"
+    ],
+    "benchmark_skills": [
+      "Analysis",
+      "Experimentation",
+      "Research",
+      "Data Collection",
+      "Scientific Writing"
+    ]
+  },
+  "Sales Executive": {
+    "required_education": [
+      "BBA"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Marketing",
+      "Finance",
+      "Management"
+    ],
+    "benchmark_skills": [
+      "Sales",
+      "Negotiation",
+      "Team Management",
+      "Excel",
+      "Communication"
+    ]
+  },
+  "Lab Technician": {
+    "required_education": [
+      "B.Sc"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Chemistry",
+      "Physics",
+      "Mathematics"
+    ],
+    "benchmark_skills": [
+      "Critical Thinking",
+      "Observation",
+      "Recording",
+      "Data Analysis",
+      "Experimentation",
+      "Research",
+      "Lab Work"
+    ]
+  },
+  "School Coordinator": {
+    "required_education": [
+      "B.Ed"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Mathematics",
+      "Education",
+      "English"
+    ],
+    "benchmark_skills": [
+      "Student Mentoring",
+      "Teaching",
+      "Curriculum Design"
+    ]
+  },
+  "Electrical Engineer": {
+    "required_education": [
+      "B.Tech"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Electronics",
+      "Electrical",
+      "Civil"
+    ],
+    "benchmark_skills": [
+      "Python",
+      "MATLAB",
+      "CAD",
+      "Machine Learning",
+      "AutoCAD",
+      "PLC",
+      "PSCAD",
+      "Design"
+    ]
+  },
+  "Animator": {
+    "required_education": [
+      "B.Des"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Fashion",
+      "Graphic Design",
+      "Animation"
+    ],
+    "benchmark_skills": [
+      "Sketching",
+      "Visualization",
+      "Photoshop",
+      "Creativity",
+      "Branding"
+    ]
+  },
+  "Doctor": {
+    "required_education": [
+      "MBBS"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Medicine"
+    ],
+    "benchmark_skills": [
+      "Diagnosis",
+      "Surgery",
+      "Patient Care"
+    ]
+  },
+  "Surgeon": {
+    "required_education": [
+      "MBBS"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Medicine"
+    ],
+    "benchmark_skills": [
+      "Diagnosis",
+      "Surgery",
+      "Patient Care"
+    ]
+  },
+  "Auditor": {
+    "required_education": [
+      "B.Com",
+      "M.Com"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Accounting",
+      "Finance",
+      "Banking"
+    ],
+    "benchmark_skills": [
+      "Data Entry",
+      "Business Analytics",
+      "Communication",
+      "Tax Filing",
+      "GST",
+      "Tax Management",
+      "Budgeting",
+      "Reporting",
+      "Advanced Excel",
+      "Tally",
+      "Excel"
+    ]
+  },
+  "Civil Engineer": {
+    "required_education": [
+      "B.Tech"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Electrical",
+      "Mechanical",
+      "Civil"
+    ],
+    "benchmark_skills": [
+      "Python",
+      "MATLAB",
+      "CAD",
+      "PLC",
+      "PSCAD",
+      "Design",
+      "Machine Learning",
+      "AutoCAD"
+    ]
+  },
+  "Principal": {
+    "required_education": [
+      "M.Ed"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Administration",
+      "Education"
+    ],
+    "benchmark_skills": [
+      "Educational Planning",
+      "Management",
+      "Assessment Design"
+    ]
+  },
+  "Fashion Designer": {
+    "required_education": [
+      "B.Des"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Animation",
+      "Graphic Design",
+      "Fashion"
+    ],
+    "benchmark_skills": [
+      "Photoshop",
+      "Creativity",
+      "Branding",
+      "Sketching",
+      "Visualization"
+    ]
+  },
+  "Accountant": {
+    "required_education": [
+      "B.Com"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Finance",
+      "Banking",
+      "Accounting"
+    ],
+    "benchmark_skills": [
+      "Tally",
+      "Excel",
+      "GST",
+      "Data Entry",
+      "Business Analytics",
+      "Communication",
+      "Tax Filing"
+    ]
+  },
+  "Software Engineer": {
+    "required_education": [
+      "B.Tech"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Computer Science",
+      "Mechanical",
+      "Electrical"
+    ],
+    "benchmark_skills": [
+      "Python",
+      "MATLAB",
+      "CAD",
+      "PLC",
+      "PSCAD",
+      "Design",
+      "Machine Learning",
+      "AutoCAD"
+    ]
+  },
+  "Energy Analyst": {
+    "required_education": [
+      "M.Tech"
+    ],
+    "min_edu_rank": 5,
+    "typical_specializations": [
+      "Structural Engineering",
+      "Electronics",
+      "Computer Science"
+    ],
+    "benchmark_skills": [
+      "Power Analysis",
+      "Python",
+      "Design Optimization",
+      "AI",
+      "Simulation",
+      "MATLAB"
+    ]
+  },
+  "Professor": {
+    "required_education": [
+      "PhD"
+    ],
+    "min_edu_rank": 6,
+    "typical_specializations": [
+      "Education",
+      "Science",
+      "Social Science"
+    ],
+    "benchmark_skills": [
+      "Research",
+      "Data Analysis",
+      "Publication"
+    ]
+  },
+  "Mechanical Engineer": {
+    "required_education": [
+      "B.Tech"
+    ],
+    "min_edu_rank": 4,
+    "typical_specializations": [
+      "Electrical",
+      "Mechanical",
+      "Computer Science"
+    ],
+    "benchmark_skills": [
+      "PLC",
+      "PSCAD",
+      "Design",
+      "Machine Learning",
+      "AutoCAD",
+      "Python",
+      "MATLAB",
+      "CAD"
+    ]
+  }
+}

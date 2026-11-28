@@ -60,6 +60,19 @@ def load_artifacts():
         esco_matrix
     )
 
+def get_role_full_profiles():
+    prof_path = os.path.join(MODEL_DIR, "role_full_profiles.json")
+    ranks_path = os.path.join(MODEL_DIR, "education_ranks.json")
+    profiles = {}
+    ranks = {}
+    if os.path.exists(prof_path):
+        with open(prof_path, "r", encoding="utf-8") as f:
+            profiles = json.load(f)
+    if os.path.exists(ranks_path):
+        with open(ranks_path, "r", encoding="utf-8") as f:
+            ranks = json.load(f)
+    return profiles, ranks
+
 try:
     (
         final_knn,
@@ -192,21 +205,47 @@ with tab1:
                 knn_probs = final_knn.predict_proba(student_input)[0]
                 model_fit_score = knn_probs[target_class_idx]
 
-            # 2. Benchmark against Role Skill Requirements
-            benchmark_skills = role_skill_importance.get(target_role, [])
+            # 2. Benchmark against Role Skill Requirements & Qualifications
+            role_profiles, edu_ranks = get_role_full_profiles()
+            target_profile = role_profiles.get(target_role, {})
+            benchmark_skills = target_profile.get("benchmark_skills", role_skill_importance.get(target_role, []))
             if not benchmark_skills:
                 benchmark_skills = known_skills[:8]
+
+            required_edus = target_profile.get("required_education", [])
+            typical_specs = target_profile.get("typical_specializations", [])
+            min_rank = target_profile.get("min_edu_rank", 4)
+            user_rank = edu_ranks.get(user_education, 3)
             
+            # Qualification Match Penalty/Factor
+            edu_gap = user_rank < min_rank
+            spec_match = user_specialization in typical_specs
+            
+            # Qualification score (0.0 to 1.0)
+            if user_education in required_edus:
+                edu_factor = 1.0
+            elif user_rank >= min_rank:
+                edu_factor = 0.8
+            elif user_rank == min_rank - 1:
+                edu_factor = 0.5
+            else:
+                edu_factor = 0.15  # Major gap (e.g. 10th applying for M.Tech/MCA level role)
+
             user_skill_set = set(user_skills)
             benchmark_set = set(benchmark_skills)
             matched_skills = list(user_skill_set.intersection(benchmark_set))
             missing_skills = [s for s in benchmark_skills if s not in user_skill_set]
 
-            # Composite Readiness Index (Weighted: 65% Skill Overlap + 35% ML Classifier)
+            # Composite Readiness Index:
+            # 50% Skill Overlap + 25% ML Prediction + 25% Qualification Alignment
             skill_overlap_ratio = len(matched_skills) / max(len(benchmark_skills), 1)
-            final_fit_pct = round((0.65 * skill_overlap_ratio + 0.35 * model_fit_score) * 100, 1)
-            # Ensure sensible bounds
-            final_fit_pct = max(min(final_fit_pct, 98.0), 12.0 if matched_skills else 5.0)
+            raw_fit = (0.50 * skill_overlap_ratio + 0.25 * model_fit_score + 0.25 * edu_factor) * 100
+
+            # If education gap is huge (e.g., 10th applying for AI Engineer which requires M.Tech/MCA)
+            if edu_gap:
+                raw_fit = min(raw_fit, 30.0 if not matched_skills else 45.0)
+
+            final_fit_pct = round(max(min(raw_fit, 98.0), 3.0), 1)
 
             st.divider()
 
@@ -220,11 +259,34 @@ with tab1:
                 if final_fit_pct >= 75:
                     st.success("🟢 **High Match:** You are well-positioned for this role! Focus on polishing secondary tools and interview prep.")
                 elif final_fit_pct >= 45:
-                    st.warning("🟡 **Moderate Match:** You have a solid foundation, but key core competencies are missing to be fully job-ready.")
+                    st.warning("🟡 **Moderate Match:** You have a solid foundation, but key core competencies or qualifications are missing.")
                 else:
-                    st.error("🔴 **Developing Match:** You are in the early stages for this role. Significant upskilling is recommended.")
+                    st.error("🔴 **Developing Match:** You are in the early stages for this role. Significant qualification upgrade and upskilling are required.")
 
             st.progress(float(final_fit_pct / 100.0))
+
+            # Qualification & Academic Gap Notice
+            if edu_gap or not spec_match:
+                st.markdown("### 🎓 Academic & Qualification Gaps")
+                qa1, qa2 = st.columns(2)
+                with qa1:
+                    if edu_gap:
+                        st.error(
+                            f"⚠️ **Degree Level Upgrade Needed:**\n\n"
+                            f"- Your current qualification is **{user_education}**.\n"
+                            f"- Profiles in this role typically hold: **{', '.join(required_edus)}**."
+                        )
+                    else:
+                        st.success(f"✅ Your degree level (**{user_education}**) satisfies the minimum requirement for this role.")
+                with qa2:
+                    if not spec_match and typical_specs:
+                        st.info(
+                            f"💡 **Specialization Alignment:**\n\n"
+                            f"- Your background is in **{user_specialization}**.\n"
+                            f"- Most common majors for this role are: **{', '.join(typical_specs)}**."
+                        )
+                    else:
+                        st.success(f"✅ Your specialization (**{user_specialization}**) is directly aligned with this role.")
 
             # Display Skills Breakdown
             st.markdown("### 🧩 Skill Gap Analysis")
