@@ -218,8 +218,17 @@ with tab1:
             user_rank = edu_ranks.get(user_education, 3)
             
             # Qualification Match Penalty/Factor
+            # If user has not completed at least a Bachelor's degree (rank < 4)
+            is_below_bachelors = user_rank < 4
             edu_gap = user_rank < min_rank
-            spec_match = user_specialization in typical_specs
+            
+            # Specialization validity: if below Bachelor's, specialization is high school/diploma level (not college major)
+            if is_below_bachelors:
+                spec_match = False
+                spec_doubt = True
+            else:
+                spec_match = user_specialization in typical_specs
+                spec_doubt = False
             
             # Qualification score (0.0 to 1.0)
             if user_education in required_edus:
@@ -266,7 +275,7 @@ with tab1:
             st.progress(float(final_fit_pct / 100.0))
 
             # Qualification & Academic Gap Notice
-            if edu_gap or not spec_match:
+            if edu_gap or not spec_match or spec_doubt:
                 st.markdown("### 🎓 Academic & Qualification Gaps")
                 qa1, qa2 = st.columns(2)
                 with qa1:
@@ -279,7 +288,13 @@ with tab1:
                     else:
                         st.success(f"✅ Your degree level (**{user_education}**) satisfies the minimum requirement for this role.")
                 with qa2:
-                    if not spec_match and typical_specs:
+                    if spec_doubt:
+                        st.warning(
+                            f"⚠️ **Specialization Not Recognized as College Degree:**\n\n"
+                            f"- You selected **{user_specialization}** under **{user_education}**.\n"
+                            f"- Standard professional roles require a formal undergraduate degree (B.Tech / B.Sc / BCA / etc.) in majors like: **{', '.join(typical_specs) if typical_specs else 'Computer Science / Engineering'}**."
+                        )
+                    elif not spec_match and typical_specs:
                         st.info(
                             f"💡 **Specialization Alignment:**\n\n"
                             f"- Your background is in **{user_specialization}**.\n"
