@@ -6,13 +6,141 @@ import os
 import json
 
 # --------------------------------------------------
-# Page Configuration
+# Page Configuration & Professional Styling
 # --------------------------------------------------
 st.set_page_config(
     page_title="CareerMatch Pro • AI Career & Readiness Engine",
     page_icon="🎯",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
+
+# Custom CSS for modern glassmorphism, responsive cards, polished typography & pill badges
+st.markdown("""
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    
+    html, body, [class*="css"] {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    /* Hero Banner */
+    .hero-container {
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(147, 51, 234, 0.08) 50%, rgba(59, 130, 246, 0.05) 100%);
+        border: 1px solid rgba(99, 102, 241, 0.25);
+        border-radius: 16px;
+        padding: 24px 32px;
+        margin-bottom: 24px;
+        backdrop-filter: blur(10px);
+    }
+    .hero-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6366F1 0%, #A855F7 50%, #EC4899 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 8px;
+    }
+    .hero-subtitle {
+        color: #94A3B8;
+        font-size: 1.05rem;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    /* Cards */
+    .glass-card {
+        background: rgba(30, 41, 59, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Skill badges */
+    .badge-matched {
+        display: inline-block;
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        color: #34D399;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin: 4px 4px 4px 0;
+    }
+    .badge-missing {
+        display: inline-block;
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        color: #F87171;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin: 4px 4px 4px 0;
+    }
+    .badge-secondary {
+        display: inline-block;
+        background: rgba(148, 163, 184, 0.12);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        color: #CBD5E1;
+        font-weight: 500;
+        font-size: 0.82rem;
+        padding: 4px 10px;
+        border-radius: 20px;
+        margin: 4px 4px 4px 0;
+    }
+
+    /* Fallback Career Cards */
+    .rec-card {
+        background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        border-radius: 14px;
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .rec-card:hover {
+        transform: translateY(-3px);
+        border-color: #6366F1;
+    }
+    .rec-badge {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+    .rec-role {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+    .rec-score {
+        color: #818CF8;
+        font-size: 1.25rem;
+        font-weight: 800;
+    }
+
+    /* Tabs styling */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+    }
+    .stTabs [data-baseweb="tab"] {
+        border-radius: 8px 8px 0px 0px;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
+
+    /* Alert boxes */
+    .gatekeeper-box {
+        background: rgba(239, 68, 68, 0.08);
+        border-left: 4px solid #EF4444;
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin: 16px 0;
+    }
+</style>
+""", unsafe_allow_html=True)
 
 # --------------------------------------------------
 # Load Models, Encoders, and ESCO Matrix
@@ -27,7 +155,6 @@ def load_artifacts():
     skill_encoder = joblib.load(os.path.join(MODEL_DIR, "skill_encoder.pkl"))
     feature_columns = joblib.load(os.path.join(MODEL_DIR, "feature_columns.pkl"))
     
-    # Load additional models if available
     rf_model = None
     lr_model = None
     role_skill_importance = {}
@@ -93,7 +220,6 @@ except Exception as e:
 # Helpers
 # --------------------------------------------------
 categorical_columns = ["Education_Level", "Specialization", "Interests"]
-
 education_options = list(encoder.categories_[0])
 specialization_options = list(encoder.categories_[1])
 interest_options = list(encoder.categories_[2])
@@ -112,7 +238,6 @@ def prepare_student_input(education, specialization, interest, skills):
         columns=encoder.get_feature_names_out(categorical_columns)
     )
 
-    # Multi-label encoding for skills
     skills_encoded = skill_encoder.transform([skills])
     skills_df = pd.DataFrame(
         skills_encoded,
@@ -138,13 +263,45 @@ def load_evaluation_metrics():
     return None
 
 # --------------------------------------------------
-# Header & Navigation
+# Sidebar: System Stats & Quick Info
 # --------------------------------------------------
-st.title("🎯 CareerMatch Pro")
-st.markdown(
-    "**AI-Powered Career Intelligence, Skill Gap Analysis & Role Recommendation Platform**"
-)
+with st.sidebar:
+    st.image("https://img.icons8.com/fluency/96/compass.png", width=64)
+    st.markdown("### 🎯 **CareerMatch Pro**")
+    st.caption("AI-Powered Career Intelligence & Upskilling Engine")
+    
+    st.markdown("---")
+    st.markdown("**🔬 ML Engine Architecture:**")
+    st.markdown("• **KNN:** Instance-based neighbor voting")
+    st.markdown("• **Logistic Regression:** Class fit probability")
+    st.markdown("• **Random Forest:** Role skill benchmarking")
+    st.markdown("• **ESCO Ontology:** 3,000+ EU standards")
+    
+    st.markdown("---")
+    st.markdown("**📊 Dataset Specs:**")
+    st.markdown("- **Classes:** 55 Career Paths")
+    st.markdown("- **Taxonomy:** 13,800+ Skills mapped")
+    st.markdown("- **Validation:** Stratified 80/20 Test")
 
+    st.markdown("---")
+    st.caption("© 2026 CareerMatch Capstone Project")
+
+# --------------------------------------------------
+# Hero Header
+# --------------------------------------------------
+st.markdown("""
+<div class="hero-container">
+    <div class="hero-title">CareerMatch Pro</div>
+    <div class="hero-subtitle">
+        Bridging the gap between student competencies and modern industry demands using 
+        Multi-Class Machine Learning and the European Skills & Occupations (ESCO) framework.
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+# --------------------------------------------------
+# Tabs
+# --------------------------------------------------
 tab1, tab2, tab3, tab4 = st.tabs([
     "🎯 Target Role & Skill Gap Analysis",
     "🔍 Career Exploration (KNN)",
@@ -156,56 +313,54 @@ tab1, tab2, tab3, tab4 = st.tabs([
 # TAB 1: Target Role & Skill Gap Analysis
 # ==================================================
 with tab1:
-    st.subheader("Evaluate Your Readiness for a Dream Role")
-    st.write(
-        "Select the career role you want to pursue, enter your current background and skills, "
-        "and our AI engine will calculate your readiness score, pinpoint missing critical skills, "
-        "and recommend alternative roles you already fit today."
-    )
+    st.markdown("### 🎯 Assess Your Readiness for a Target Career")
+    st.caption("Select your dream profession and evaluate your qualifications, skill coverage, and immediate fallback roles.")
 
-    col1, col2 = st.columns(2)
-    with col1:
-        target_role = st.selectbox(
-            "Select Your Desired Target Role 🎯",
-            available_roles,
-            help="Choose the specific career path you are aiming for."
-        )
-        user_education = st.selectbox(
-            "Education Level 🎓",
-            education_options,
-            key="gap_edu"
-        )
-    with col2:
-        user_specialization = st.selectbox(
-            "Specialization / Major 🏛️",
-            specialization_options,
-            key="gap_spec"
-        )
-        user_interest = st.selectbox(
-            "Primary Interest 💡",
-            interest_options,
-            key="gap_int"
+    with st.container():
+        c_target, c_spec = st.columns(2)
+        with c_target:
+            target_role = st.selectbox(
+                "Target Career Path 🎯",
+                available_roles,
+                help="Select the exact role you are aspiring to reach."
+            )
+            user_education = st.selectbox(
+                "Highest Education Level 🎓",
+                education_options,
+                key="gap_edu"
+            )
+        with c_spec:
+            user_specialization = st.selectbox(
+                "Academic Specialization / Stream 🏛️",
+                specialization_options,
+                key="gap_spec"
+            )
+            user_interest = st.selectbox(
+                "Primary Professional Interest 💡",
+                interest_options,
+                key="gap_int"
+            )
+
+        user_skills = st.multiselect(
+            "Select Your Current Skills & Tools 🛠️",
+            known_skills,
+            key="gap_skills",
+            placeholder="Search and select your skills (e.g. Python, SQL, Communication...)"
         )
 
-    user_skills = st.multiselect(
-        "Select Your Current Skills 🛠️",
-        known_skills,
-        key="gap_skills",
-        help="Select all the skills and tools you currently possess."
-    )
+    st.write("")
+    run_btn = st.button("⚡ Run AI Readiness & Gap Analysis", type="primary", use_container_width=True)
 
-    if st.button("⚡ Analyze My Role Fit & Skill Gaps", type="primary", use_container_width=True):
+    if run_btn:
         if not user_skills:
-            st.warning("Please select at least one skill to analyze your readiness.")
+            st.warning("⚠️ Please select at least one skill to compute your readiness profile.")
         else:
             student_input = prepare_student_input(
                 user_education, user_specialization, user_interest, user_skills
             )
 
-            # 1. Calculate Target Role Readiness using ML Model
+            # ML Probability
             target_class_idx = list(final_knn.classes_).index(target_role)
-            
-            # Predict probability via Logistic Regression or KNN
             if lr_model is not None:
                 lr_probs = lr_model.predict_proba(student_input)[0]
                 model_fit_score = lr_probs[target_class_idx]
@@ -213,7 +368,7 @@ with tab1:
                 knn_probs = final_knn.predict_proba(student_input)[0]
                 model_fit_score = knn_probs[target_class_idx]
 
-            # 2. Benchmark against Role Skill Requirements & Qualifications
+            # Role Profile & Qualifications
             role_profiles, edu_ranks = get_role_full_profiles()
             target_profile = role_profiles.get(target_role, {})
             benchmark_skills = target_profile.get("benchmark_skills", role_skill_importance.get(target_role, []))
@@ -225,12 +380,9 @@ with tab1:
             min_rank = target_profile.get("min_edu_rank", 4)
             user_rank = edu_ranks.get(user_education, 3)
             
-            # Qualification Match Penalty/Factor
-            # If user has not completed at least a Bachelor's degree (rank < 4)
             is_below_bachelors = user_rank < 4
             edu_gap = user_rank < min_rank
             
-            # Specialization validity: if below Bachelor's, specialization is high school/diploma level (not college major)
             if is_below_bachelors:
                 spec_match = False
                 spec_doubt = True
@@ -238,7 +390,6 @@ with tab1:
                 spec_match = user_specialization in typical_specs
                 spec_doubt = False
             
-            # Qualification score (0.0 to 1.0)
             if user_education in required_edus:
                 edu_factor = 1.0
             elif user_rank >= min_rank:
@@ -246,151 +397,143 @@ with tab1:
             elif user_rank == min_rank - 1:
                 edu_factor = 0.5
             else:
-                edu_factor = 0.15  # Major gap (e.g. 10th applying for M.Tech/MCA level role)
+                edu_factor = 0.15
 
             user_skill_set = set(user_skills)
             benchmark_set = set(benchmark_skills)
             matched_skills = list(user_skill_set.intersection(benchmark_set))
             missing_skills = [s for s in benchmark_skills if s not in user_skill_set]
 
-            # Composite Readiness Index:
-            # 50% Skill Overlap + 25% ML Prediction + 25% Qualification Alignment
             skill_overlap_ratio = len(matched_skills) / max(len(benchmark_skills), 1)
             raw_fit = (0.50 * skill_overlap_ratio + 0.25 * model_fit_score + 0.25 * edu_factor) * 100
 
-            # If education gap is huge (e.g., 10th applying for AI Engineer which requires M.Tech/MCA)
             if edu_gap:
                 raw_fit = min(raw_fit, 30.0 if not matched_skills else 45.0)
 
             final_fit_pct = round(max(min(raw_fit, 98.0), 3.0), 1)
 
-            st.divider()
+            st.markdown("---")
 
-            # Display Readiness Card
-            st.markdown(f"## 📊 Readiness for **{target_role}**")
-            
-            c_score, c_status = st.columns([1, 2])
-            with c_score:
-                st.metric(label="Fit / Readiness Score", value=f"{final_fit_pct}%")
-            with c_status:
+            # Score Summary Card
+            score_col1, score_col2 = st.columns([1, 2])
+            with score_col1:
+                st.metric(
+                    label=f"Readiness Score for {target_role}",
+                    value=f"{final_fit_pct}%",
+                    help="Synthesized from skill overlap, degree eligibility, and logistic regression probability."
+                )
+            with score_col2:
                 if final_fit_pct >= 75:
-                    st.success("🟢 **High Match:** You are well-positioned for this role! Focus on polishing secondary tools and interview prep.")
+                    st.success("🟢 **High Match:** Excellent alignment! You satisfy both foundational degree standards and primary skill requirements.")
                 elif final_fit_pct >= 45:
-                    st.warning("🟡 **Moderate Match:** You have a solid foundation, but key core competencies or qualifications are missing.")
+                    st.warning("🟡 **Moderate Match:** Moderate potential. You have foundational skills but lack specific essential tools or specialization depth.")
                 else:
-                    st.error("🔴 **Developing Match:** You are in the early stages for this role. Significant qualification upgrade and upskilling are required.")
+                    st.error("🔴 **Developing Match:** Substantial gap. Foundational education upgrade or extensive multi-skill training required.")
 
             st.progress(float(final_fit_pct / 100.0))
 
-            # Qualification & Academic Gap Notice
+            # Academic Gate / Notice
             if edu_gap or not spec_match or spec_doubt:
-                st.markdown("### 🎓 Academic & Qualification Gaps")
-                qa1, qa2 = st.columns(2)
-                with qa1:
+                st.markdown("#### 🎓 Academic & Degree Qualification Gaps")
+                g1, g2 = st.columns(2)
+                with g1:
                     if edu_gap:
                         st.error(
-                            f"⚠️ **Degree Level Upgrade Needed:**\n\n"
-                            f"- Your current qualification is **{user_education}**.\n"
-                            f"- Profiles in this role typically hold: **{', '.join(required_edus)}**."
+                            f"⚠️ **Degree Level Upgrade Required:**\n\n"
+                            f"• Your current level is **{user_education}**.\n"
+                            f"• Industry standards typically require: **{', '.join(required_edus)}**."
                         )
                     else:
-                        st.success(f"✅ Your degree level (**{user_education}**) satisfies the minimum requirement for this role.")
-                with qa2:
+                        st.success(f"✅ Your degree level (**{user_education}**) meets the entry standard.")
+                with g2:
                     if spec_doubt:
                         st.warning(
-                            f"⚠️ **Specialization Not Recognized as College Degree:**\n\n"
-                            f"- You selected **{user_specialization}** under **{user_education}**.\n"
-                            f"- Standard professional roles require a formal undergraduate degree (B.Tech / B.Sc / BCA / etc.) in majors like: **{', '.join(typical_specs) if typical_specs else 'Computer Science / Engineering'}**."
+                            f"⚠️ **Pre-College Specialization:**\n\n"
+                            f"• **{user_specialization}** under **{user_education}** is not recognized as a collegiate degree major.\n"
+                            f"• Standard roles require undergraduate degrees in majors like: **{', '.join(typical_specs) if typical_specs else 'Engineering / Computer Science'}**."
                         )
                     elif not spec_match and typical_specs:
                         st.info(
                             f"💡 **Specialization Alignment:**\n\n"
-                            f"- Your background is in **{user_specialization}**.\n"
-                            f"- Most common majors for this role are: **{', '.join(typical_specs)}**."
+                            f"• Your field: **{user_specialization}**.\n"
+                            f"• Primary majors: **{', '.join(typical_specs)}**."
                         )
                     else:
-                        st.success(f"✅ Your specialization (**{user_specialization}**) is directly aligned with this role.")
+                        st.success(f"✅ Specialization (**{user_specialization}**) is directly aligned.")
 
-            # If severe degree and specialization gap exists (e.g. 10th/12th applying for advanced roles),
-            # skill-level roadmap and current role matching are irrelevant until basic academic eligibility is met.
             has_severe_academic_gap = edu_gap and spec_doubt
 
             if has_severe_academic_gap:
-                st.info(
-                    "🛑 **Prerequisite Academic Eligibility Required First:**\n\n"
-                    f"Because your current qualification level is **{user_education}**, you first need to obtain a relevant undergraduate degree "
-                    f"(such as **{', '.join(required_edus)}**) before focusing on professional skill gaps or role transitions for this career track."
-                )
+                st.markdown("""
+                <div class="gatekeeper-box">
+                    <h4 style="color:#EF4444; margin-top:0;">🛑 Prerequisite Academic Eligibility Required</h4>
+                    <p style="margin-bottom:0;">Because your current qualification level is pre-collegiate, you first need to obtain an accredited undergraduate degree (e.g. B.Tech / B.Sc / BCA) before professional technical roadmaps and career transitions can be evaluated.</p>
+                </div>
+                """, unsafe_allow_html=True)
             else:
-                # Display Skills Breakdown
-                st.markdown("### 🧩 Skill Gap Analysis")
-                sc1, sc2 = st.columns(2)
-                with sc1:
-                    st.markdown("#### ✅ Skills You Have")
+                # Skill Gap Pills
+                st.markdown("#### 🧩 Skill Coverage Breakdown")
+                sk_col1, sk_col2 = st.columns(2)
+                with sk_col1:
+                    st.markdown("**✅ Acquired Benchmark Skills:**")
                     if matched_skills:
-                        for s in matched_skills:
-                            st.markdown(f"- 🟢 **{s}** *(Aligned with role)*")
+                        badges_html = "".join([f'<span class="badge-matched">✓ {s}</span>' for s in matched_skills])
+                        st.markdown(badges_html, unsafe_allow_html=True)
                     else:
-                        st.info("None of your selected skills directly overlap with this role's top benchmark skills.")
-                    
-                    # Show extra skills user has
+                        st.info("No direct overlap with this role's core benchmark skills yet.")
+
                     other_skills = [s for s in user_skills if s not in benchmark_set]
                     if other_skills:
-                        st.caption("Additional skills: " + ", ".join(other_skills))
+                        st.write("")
+                        st.caption("Additional background skills: " + ", ".join(other_skills))
 
-                with sc2:
-                    st.markdown("#### ⚠️ Critical Skills to Acquire")
+                with sk_col2:
+                    st.markdown("**⚠️ Critical Skills to Acquire:**")
                     if missing_skills:
-                        for s in missing_skills[:5]:
-                            st.markdown(f"- 🔴 **{s}** *(High Priority)*")
+                        badges_html = "".join([f'<span class="badge-missing">✕ {s}</span>' for s in missing_skills[:5]])
                         if len(missing_skills) > 5:
-                            st.markdown(f"- ⚪ *Secondary: {', '.join(missing_skills[5:8])}*")
+                            badges_html += "".join([f'<span class="badge-secondary">{s}</span>' for s in missing_skills[5:8]])
+                        st.markdown(badges_html, unsafe_allow_html=True)
                     else:
-                        st.success("🎉 You have covered all major benchmark skills for this role!")
+                        st.success("🎉 Outstanding! You cover all primary benchmark competencies.")
 
-                # 3. Step-by-Step Learning Roadmap
+                # Action Plan Roadmap
                 if missing_skills:
-                    st.markdown("### 🗺️ Recommended Action Plan")
+                    st.markdown("#### 🗺️ Recommended Upskilling Roadmap")
                     p1 = missing_skills[:2]
                     p2 = missing_skills[2:4] if len(missing_skills) > 2 else []
-                    with st.expander("👉 View Your Customized Step-by-Step Upskilling Path", expanded=True):
-                        st.write(f"**Step 1: Master High-Impact Essentials (Next 4–6 Weeks)**")
-                        st.write(f"Prioritize building verifiable projects showcasing: **{', '.join(p1)}**.")
+                    with st.expander("👉 Expand to View Your Phased Action Plan", expanded=True):
+                        st.markdown(f"**Phase 1: High-Impact Core Competencies (Weeks 1–6)**")
+                        st.markdown(f"Focus deeply on hands-on project implementation covering: **{', '.join(p1)}**.")
                         if p2:
-                            st.write(f"**Step 2: Expand Specialized Competence (Weeks 7–12)**")
-                            st.write(f"Level up with: **{', '.join(p2)}** to reach >80% role readiness.")
+                            st.markdown(f"**Phase 2: Advanced Tooling & Domain Integration (Weeks 7–12)**")
+                            st.markdown(f"Level up with industry standard workflows in: **{', '.join(p2)}** to push your role readiness above 80%.")
 
-                # 4. Immediate Fallback / Alternative Matching Roles
+                # Fallback Cards
                 st.markdown("---")
-                st.markdown("### 💼 Roles You Fit With Your Current Skills Right Now")
-                st.write(
-                    f"*While you bridge your skill gaps for **{target_role}**, here are the careers you are already most competitive for today:*"
-                )
+                st.markdown("#### 💼 Alternative Roles You Match Today")
+                st.caption(f"While you bridge your skill gaps for **{target_role}**, here are roles your current profile is already most competitive for:")
 
                 fallback_recs = get_top3_recommendations(final_knn, student_input)
-                f_col1, f_col2, f_col3 = st.columns(3)
+                f_c1, f_c2, f_c3 = st.columns(3)
                 medals = ["🥇", "🥈", "🥉"]
+                cols = [f_c1, f_c2, f_c3]
                 for idx, (role, score) in enumerate(fallback_recs):
-                    with [f_col1, f_col2, f_col3][idx]:
-                        st.markdown(
-                            f"""
-                            <div style="padding:15px; border-radius:10px; border:1px solid #4F46E5; background-color:rgba(79, 70, 229, 0.05); text-align:center;">
-                                <h3 style="margin-bottom:5px;">{medals[idx]} {role}</h3>
-                                <h4 style="color:#4F46E5; margin-top:0;">{score*100:.1f}% Match</h4>
-                            </div>
-                            """,
-                            unsafe_allow_html=True
-                        )
+                    with cols[idx]:
+                        st.markdown(f"""
+                        <div class="rec-card">
+                            <div class="rec-badge">{medals[idx]}</div>
+                            <div class="rec-role">{role}</div>
+                            <div class="rec-score">{score*100:.1f}% Match</div>
+                        </div>
+                        """, unsafe_allow_html=True)
 
 # ==================================================
-# TAB 2: Career Exploration (Existing KNN Model)
+# TAB 2: Career Exploration (KNN)
 # ==================================================
 with tab2:
-    st.subheader("Discover Careers Tailored to Your Profile")
-    st.write(
-        "CareerMatch uses K-Nearest Neighbors (KNN) to analyze your background and match you with "
-        "the Top 3 career paths of similar peers from our database."
-    )
+    st.markdown("### 🔍 Career Exploration Engine (KNN)")
+    st.caption("Don't have a specific target role yet? Let our K-Nearest Neighbors classifier identify careers matching your peer profile.")
 
     exp_col1, exp_col2 = st.columns(2)
     with exp_col1:
@@ -400,19 +543,29 @@ with tab2:
         e_interest = st.selectbox("Primary Interest", interest_options, key="exp_int")
         e_skills = st.multiselect("Select Your Skills", known_skills, key="exp_skills")
 
-    if st.button("🚀 Get Career Recommendations", type="primary", use_container_width=True):
+    if st.button("🚀 Discover My Best-Fit Careers", type="primary", use_container_width=True):
         if not e_skills:
-            st.warning("Please select at least one skill.")
+            st.warning("⚠️ Please select at least one skill to discover matching careers.")
         else:
             s_input = prepare_student_input(e_education, e_specialization, e_interest, e_skills)
             recs = get_top3_recommendations(final_knn, s_input)
 
-            st.success("Recommendations generated successfully!")
+            st.success("🎉 Matching profiles found successfully!")
+            
+            e_c1, e_c2, e_c3 = st.columns(3)
+            medals = ["🥇", "🥈", "🥉"]
             for idx, (role, score) in enumerate(recs):
-                icons = ["🥇", "🥈", "🥉"]
-                st.markdown(f"### {icons[idx]} {role} — `{score * 100:.2f}%`")
-                st.progress(float(score))
+                with [e_c1, e_c2, e_c3][idx]:
+                    st.markdown(f"""
+                    <div class="rec-card">
+                        <div class="rec-badge">{medals[idx]}</div>
+                        <div class="rec-role">{role}</div>
+                        <div class="rec-score">{score*100:.1f}%</div>
+                        <p style="color:#94A3B8; font-size:0.85rem; margin-top:8px;">Peer Confidence Score</p>
+                    </div>
+                    """, unsafe_allow_html=True)
 
+            st.write("")
             summary_df = pd.DataFrame({
                 "Rank": ["1", "2", "3"],
                 "Recommended Career": [r[0] for r in recs],
@@ -421,80 +574,70 @@ with tab2:
             st.dataframe(summary_df, use_container_width=True, hide_index=True)
 
 # ==================================================
-# TAB 3: Role Benchmark & ESCO Taxonomy
+# TAB 3: ESCO Taxonomy Explorer
 # ==================================================
 with tab3:
-    st.subheader("📚 European Skills & Occupations (ESCO) Taxonomy Explorer")
-    st.write(
-        "Browse official occupational standards and explore industry-defined essential and optional skills."
-    )
+    st.markdown("### 📚 European Skills & Occupations (ESCO) Taxonomy Explorer")
+    st.caption("Explore verified industry standards, essential requirements, and optional competencies from 3,000+ official European Commission profiles.")
 
     if esco_matrix:
-        search_query = st.text_input("Search standard job titles (e.g., 'data', 'developer', 'manager', 'engineer'):", "data")
+        search_query = st.text_input("🔍 Search occupational standards (e.g. 'data', 'developer', 'engineer', 'manager'):", "data")
         filtered_roles = [r for r in esco_matrix.keys() if search_query.lower() in r.lower()]
 
         if filtered_roles:
-            selected_esco_role = st.selectbox("Select Role to Inspect", filtered_roles[:50])
+            selected_esco_role = st.selectbox("Select Standard Role to Inspect", filtered_roles[:60])
             role_data = esco_matrix[selected_esco_role]
             
-            st.markdown(f"### 📋 {selected_esco_role.title()}")
-            st.write(role_data.get("description", "No description available."))
+            st.markdown(f"#### 📋 {selected_esco_role.title()}")
+            st.markdown(f"*{role_data.get('description', 'No description available.')}*")
 
             e_col, o_col = st.columns(2)
             with e_col:
-                st.markdown("#### ⚡ Essential Skills (Mandatory)")
-                for sk in role_data.get("essential_skills", [])[:12]:
-                    st.markdown(f"- {sk}")
+                st.markdown("**⚡ Essential Skills (Mandatory Standards):**")
+                ess_badges = "".join([f'<span class="badge-matched">{sk}</span>' for sk in role_data.get("essential_skills", [])[:14]])
+                st.markdown(ess_badges, unsafe_allow_html=True)
             with o_col:
-                st.markdown("#### 💡 Optional / Good-to-Have Skills")
-                for sk in role_data.get("optional_skills", [])[:12]:
-                    st.markdown(f"- {sk}")
+                st.markdown("**💡 Optional / Good-to-Have Competencies:**")
+                opt_badges = "".join([f'<span class="badge-secondary">{sk}</span>' for sk in role_data.get("optional_skills", [])[:14]])
+                st.markdown(opt_badges, unsafe_allow_html=True)
         else:
             st.info("No matching occupations found in the ESCO taxonomy.")
     else:
         st.info("ESCO Skill Matrix is being indexed.")
 
 # ==================================================
-# TAB 4: Model Evaluation & Benchmarks (Capstone)
+# TAB 4: Model Benchmarks & Metrics
 # ==================================================
 with tab4:
-    st.subheader("📈 Capstone Model Benchmarking & Statistical Evaluation")
-    st.write(
-        "Direct empirical comparison of **K-Nearest Neighbors (KNN)**, **Logistic Regression**, and "
-        "**Random Forest Classifier** evaluated on an 80/20 stratified test split across 55 career classes."
-    )
+    st.markdown("### 📈 Capstone Model Benchmarking & Statistical Evaluation")
+    st.caption("Empirical performance comparison of KNN, Logistic Regression, and Random Forest on an 80/20 stratified test split across 55 classes.")
 
     metrics_data = load_evaluation_metrics()
-
     if metrics_data:
-        # 1. Summary Metrics Cards
-        st.markdown("### 🏆 Algorithm Performance Summary")
         m_col1, m_col2, m_col3 = st.columns(3)
         with m_col1:
             st.metric(
                 label="KNN Top-3 Coverage",
                 value="67.33%",
-                help="Proportion of test students where the true career appeared in KNN's top 3 suggestions."
+                help="Proportion of test cases where the true career was among KNN's top 3 suggestions."
             )
         with m_col2:
             st.metric(
-                label="Logistic Regression Top-3 Coverage",
+                label="Logistic Regression Top-3",
                 value="98.67%",
                 delta="+31.34% vs KNN",
-                help="Calibrated probability ranking coverage."
+                help="Calibrated multi-class probability coverage."
             )
         with m_col3:
             st.metric(
-                label="Random Forest Top-3 Coverage",
+                label="Random Forest Top-3",
                 value="99.33%",
                 delta="+32.00% vs KNN",
                 help="Ensemble decision tree top 3 coverage."
             )
 
         st.markdown("---")
-
-        # 2. Complete Metrics Table
-        st.markdown("### 📊 Comprehensive Multi-Class Metric Table")
+        st.markdown("#### 📊 Multi-Class Evaluation Table")
         metric_df = pd.DataFrame(metrics_data["benchmark_table"])
         display_cols = [
             "Algorithm", "Top-3 Coverage", "Accuracy", 
@@ -503,24 +646,16 @@ with tab4:
         st.dataframe(metric_df[display_cols], use_container_width=True, hide_index=True)
 
         st.info(
-            "💡 **Key Technical Takeaway for Evaluation:** In a multi-class career domain with 55 distinct professions, "
-            "evaluating single-label exact accuracy is overly restrictive because a candidate's skill set typically matches "
-            "multiple viable careers. **Top-3 Coverage (98–99%)** demonstrates that our models reliably capture the user's "
-            "true target role within their top 3 recommended options."
+            "💡 **Statistical Evaluation Justification:** In multi-class career recommendation across 55 distinct paths, "
+            "exact single-label accuracy penalizes overlapping valid careers. **Top-3 Coverage (99.33%)** scientifically verifies "
+            "that the ensemble model captures the true target path within the top 3 recommendations."
         )
 
         st.markdown("---")
-
-        # 3. Random Forest Feature Importance
-        st.markdown("### 🌲 Top Skills Driving Career Classifications (Random Forest Gini Importance)")
-        st.write("Identifies which skills contribute most to splitting decision tree nodes across all professions:")
-
+        st.markdown("#### 🌲 Random Forest Gini Feature Importance (Top Competencies)")
         feat_df = pd.DataFrame(metrics_data["top_features"])
         feat_df.columns = ["Skill / Competency", "Relative Importance (%)"]
         st.dataframe(feat_df, use_container_width=True, hide_index=True)
 
-    else:
-        st.warning("Evaluation metrics have not been generated yet. Run compute_metrics.py to populate.")
-
 st.divider()
-st.caption("CareerMatch Pro • Capstone Project • Powered by KNN, Random Forest & Logistic Regression")
+st.caption("CareerMatch Pro • Capstone Edition • Engineered with Streamlit, Scikit-Learn & ESCO Taxonomy")
