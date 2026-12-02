@@ -1,0 +1,20 @@
+# Render Blueprint for the Drishti Flask API (the backend of frontend/).
+#
+# In Render: New + -> Blueprint -> pick the CareerMatch repo. Render reads this
+# file and creates the web service with the settings below. It asks for
+# CORS_ORIGINS once (sync: false) — put the URL Vercel gives the frontend,
+# e.g. https://your-frontend.vercel.app
+services:
+  - type: web
+    name: drishti-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: gunicorn api:app --bind 0.0.0.0:$PORT --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"

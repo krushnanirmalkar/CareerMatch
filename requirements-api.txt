@@ -1,0 +1,10 @@
+# Dependencies for the Flask API (api.py) only — used by Render/Railway.
+# The Streamlit app has its own list in requirements.txt.
+flask
+flask-cors
+gunicorn
+pandas
+numpy
+scikit-learn
+joblib
+pypdf

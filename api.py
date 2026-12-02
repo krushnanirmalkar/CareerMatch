@@ -3,9 +3,18 @@ api.py - the Flask API for the React frontend (frontend/).
 
 Run it with:  python api.py           (listens on 127.0.0.1:5000)
 The React dev server (npm run dev) proxies /api here, so no CORS setup is
-needed in the browser. CORS is still allowed for localhost origins only.
+needed in the browser.
+
+Deployed (Render / Railway / any PaaS): the platform sets PORT and runs the
+app with gunicorn (see render.yaml). Bind address and the list of browser
+origins allowed to call this API come from the environment:
+  PORT           port to listen on when started with `python api.py`
+  CORS_ORIGINS   comma-separated origins of the deployed frontend, e.g.
+                 https://drishti.vercel.app  (default: "*" — this API only
+                 serves model predictions, it has no login and no cookies)
 
 Endpoints
+  GET  /                           service is up (also the deploy health check)
   GET  /api/health                 is the model loaded?
   GET  /api/meta                   education / specialization / interest / skills / roles
   POST /api/parse                  resume file (multipart "file") -> detected profile
@@ -16,13 +25,26 @@ Endpoints
   GET  /api/metrics                Tab 4 benchmarks and feature importances
 """
 
+import os
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
 import core
 
 app = Flask(__name__)
-CORS(app, origins=[r"http://localhost:[0-9]+", r"http://127.0.0.1:[0-9]+"])
+
+# Local development goes through the Vite proxy (same origin), so the only
+# origins that ever need CORS are the dev server and, once deployed, the
+# static host that serves frontend/dist.
+_dev_origins = [r"http://localhost:[0-9]+", r"http://127.0.0.1:[0-9]+"]
+_allowed = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
+CORS(app, origins=_allowed or _dev_origins + ["*"])
+
+
+@app.get("/")
+def index():
+    return jsonify({"service": "Drishti API", "endpoints": "/api/health, /api/meta, /api/evaluate, /api/discover, /api/metrics"})
 
 
 @app.get("/api/health")
@@ -125,5 +147,9 @@ def metrics():
 
 
 if __name__ == "__main__":
-    print("Drishti API -> http://127.0.0.1:5000")
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    # On a PaaS the platform injects PORT; locally this stays 127.0.0.1:5000.
+    hosted = "PORT" in os.environ
+    host = "0.0.0.0" if hosted else "127.0.0.1"
+    port = int(os.environ.get("PORT", 5000))
+    print(f"Drishti API -> http://{host}:{port}")
+    app.run(host=host, port=port, debug=False)

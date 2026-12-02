@@ -78,8 +78,9 @@ export default function App() {
         {metaError ? (
           <div className="callout error" role="alert">
             <p>
-              <strong>Engine not reachable.</strong> Start the API with{' '}
-              <code>python api.py</code> and reload this page. ({metaError})
+              <strong>Engine not reachable.</strong> Reload this page — the
+              analysis service may still be starting up. Running locally, start
+              it with <code>python api.py</code> and reload. ({metaError})
             </p>
           </div>
         ) : null}
