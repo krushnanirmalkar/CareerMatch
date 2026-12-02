@@ -11,7 +11,8 @@ origins allowed to call this API come from the environment:
   PORT           port to listen on when started with `python api.py`
   CORS_ORIGINS   comma-separated origins of the deployed frontend, e.g.
                  https://drishti.vercel.app  (default: "*" — this API only
-                 serves model predictions, it has no login and no cookies)
+                 serves model predictions, it has no login and no cookies).
+                 A wildcard host is allowed too: https://*.vercel.app
 
 Endpoints
   GET  /                           service is up (also the deploy health check)
@@ -26,6 +27,7 @@ Endpoints
 """
 
 import os
+import re
 
 from flask import Flask, request, jsonify
 from flask_cors import CORS
@@ -38,8 +40,28 @@ app = Flask(__name__)
 # origins that ever need CORS are the dev server and, once deployed, the
 # static host that serves frontend/dist.
 _dev_origins = [r"http://localhost:[0-9]+", r"http://127.0.0.1:[0-9]+"]
+
+
+def _origin_patterns(raw):
+    """Turn CORS_ORIGINS entries into patterns flask-cors can actually match.
+
+    flask-cors treats every entry as a *regular expression*: a plain wildcard
+    host such as https://*.vercel.app is read as "http:/ then zero or more /"
+    and matches nothing at all, so the browser gets no CORS header and the
+    frontend silently fails. Entries containing * are rewritten into a real
+    regex; exact https:// URLs (the normal case) are passed through unchanged.
+    """
+    patterns = []
+    for origin in raw:
+        if "*" in origin:
+            patterns.append("^" + re.escape(origin).replace(r"\*", "[a-z0-9.-]+") + "$")
+        else:
+            patterns.append(origin)
+    return patterns
+
+
 _allowed = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
-CORS(app, origins=_allowed or _dev_origins + ["*"])
+CORS(app, origins=_origin_patterns(_allowed) or _dev_origins + ["*"])
 
 
 @app.get("/")

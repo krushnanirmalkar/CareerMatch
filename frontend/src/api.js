@@ -1,7 +1,7 @@
 // Local dev: the Vite server proxies /api to Flask on 127.0.0.1:5000, so the
 // API is same-origin and VITE_API_URL is left empty.
 // Deployed build: set VITE_API_URL at build time to the hosted Flask API
-// (no trailing slash), e.g. https://drishti-api.onrender.com — see .env.example.
+// (no trailing slash), e.g. https://drishti-api-19eg.onrender.com — see DEPLOY.md.
 const HOST = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
 const BASE = `${HOST}/api`
 

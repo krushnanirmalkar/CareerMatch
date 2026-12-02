@@ -18,8 +18,10 @@ the hosted API.
 2. **New + → Blueprint** → pick `CareerMatch`. `render.yaml` in the repo pre-fills
    everything (Python, `pip install -r requirements-api.txt`,
    `gunicorn api:app --bind 0.0.0.0:$PORT --timeout 120`, health check `/api/health`).
-3. It asks for **`CORS_ORIGINS`** — enter the Vercel URL from step 2 (or
-   `https://*.vercel.app` while you do not have the final name yet).
+3. It asks for **`CORS_ORIGINS`** — enter the Vercel URL from step 2, or
+   `https://*.vercel.app` while you do not have the final name yet. Several
+   origins can be listed separated by commas. `api.py` turns a `*` into the
+   regular expression flask-cors expects; an exact URL needs no wildcard.
 4. Deploy (~4 min: the repo carries ~48 MB of models and ESCO data). Open
    `https://<your-service>.onrender.com/api/health` — you should see `{"status":"ok"}`.
 
@@ -53,3 +55,16 @@ wait ~50 s for the cold start and reload, then check Render's logs.
   Render log are harmless.
 - `app.py` (Streamlit) is untouched by all of this and keeps running at
   <https://drishticareer.streamlit.app/>.
+
+## Troubleshooting
+
+- **The page loads but every tab is empty / "Engine not reachable" with a CORS
+  error in the browser console** — Render's `CORS_ORIGINS` does not match the
+  Vercel origin. Check it in *Environment*, and confirm from the machine:
+  `curl -i -H "Origin: https://<your-project>.vercel.app" https://<api>/api/health`
+  must return an `Access-Control-Allow-Origin` header for that origin. No such
+  header = the value does not match, fix it and restart.
+- **`Route / not found` from the API URL** — that is not this service. Render
+  appends a suffix to the hostname when the name you asked for is taken
+  (this repo's service came out as `drishti-api-19eg.onrender.com`); always use
+  the URL shown on the service's own page.
