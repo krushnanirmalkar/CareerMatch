@@ -55,6 +55,7 @@ export default function TargetRole({ meta, parsed, onParsed }) {
   }
 
   const severe = Boolean(result?.prerequisite_notice)
+  const capable = (result?.alternatives || []).slice(0, 3)
 
   return (
     <>
@@ -206,15 +207,16 @@ export default function TargetRole({ meta, parsed, onParsed }) {
             </Card>
           ) : null}
 
-          {!severe ? (
-            <Card title="Alternative Career Matches (Based on Current Skills)">
-              {result.alternatives.length ? (
-                <RankCards items={result.alternatives} />
-              ) : (
-                <Empty>No alternative trajectories surfaced for this profile.</Empty>
-              )}
-            </Card>
-          ) : null}
+          <Card
+            title="Top 3 Roles You Are Capable Of"
+            hint="Highest-probability career paths for this profile, ranked by the KNN classifier — independent of the target role above."
+          >
+            {capable.length ? (
+              <RankCards items={capable} />
+            ) : (
+              <Empty>No capability ranking was returned for this profile.</Empty>
+            )}
+          </Card>
         </>
       ) : null}
 

@@ -480,19 +480,33 @@ th.num {
 
 @media (max-width: 900px) {
   :root {
-    --rail: 76px;
+    --rail: 104px;
   }
-  .nav-label,
-  .rail-foot .rail-text {
-    display: none;
+  .nav-label {
+    /* the rail is narrow here and the items carry no numbers, so the label
+       wraps instead of disappearing */
+    font-size: 0.72rem;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
   .nav-item {
+    flex-direction: column;
     justify-content: center;
-    padding: 12px 6px;
+    gap: 0;
+    padding: 10px 8px;
+  }
+  .brand {
+    padding: 0 var(--s1) var(--s2);
+    text-align: center;
   }
   .brand-name {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     justify-content: center;
+  }
+  .brand-sub {
+    display: none;
   }
   .cols-form,
   .cols-esco {
@@ -519,27 +533,25 @@ th.num {
   :root {
     --rail: 0px;
   }
+  .brand {
+    padding: 0;
+    border-bottom: none;
+  }
+  .brand-name {
+    font-size: 1.15rem;
+  }
   .nav {
     flex-direction: row;
     flex: 1;
   }
   .nav-label {
-    display: inline;
+    font-size: 0.8rem;
+    text-align: left;
   }
   .nav-item {
+    flex-direction: row;
     padding: 8px 10px;
     white-space: nowrap;
-  }
-  .rail-foot {
-    flex-direction: row;
-    align-items: center;
-    border-top: 0;
-    padding-top: 0;
-    margin-top: 0;
-    gap: var(--s1);
-  }
-  .rail-foot .rail-row {
-    display: none;
   }
   .grid-2 {
     grid-template-columns: minmax(0, 1fr);

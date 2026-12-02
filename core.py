@@ -305,7 +305,9 @@ def evaluate(user_education, user_specialization, user_interest, user_skills, ta
                            "text": f"Build production-ready workflows with: **{', '.join(p2)}**."})
         upskilling = phases
 
-    fallback_recs = get_top3_recommendations(a["final_knn"], student_input) if not has_severe_academic_gap else []
+    # Top 3 roles the profile fits best, per the KNN classifier — reported for every
+    # evaluation, including targets blocked by an academic prerequisite.
+    fallback_recs = get_top3_recommendations(a["final_knn"], student_input)
     ranks = ["Primary Match", "Secondary Match", "Tertiary Match"]
     alternatives = [{"label": ranks[i], "role": role, "match": round(float(score) * 100, 1)}
                     for i, (role, score) in enumerate(fallback_recs)]

@@ -2,7 +2,8 @@ import React from 'react'
 
 export function ScoreRing({ value, kind }) {
   const exact = Math.max(0, Math.min(100, Number(value) || 0))
-  // the conic dial counts with an integer CSS counter; the exact decimal stays in the label
+  // the arc sweeps with an integer custom property; the number is drawn as text
+  // so it always shows the real score, decimals included
   const pct = Math.round(exact)
   const tone = kind === 'success' ? 'ok' : kind === 'warning' ? 'warn' : 'bad'
 
@@ -14,6 +15,7 @@ export function ScoreRing({ value, kind }) {
       aria-label={`Readiness score ${exact}%`}
       style={{ '--target': pct }}
     >
+      <span className="dial-value">{Number.isInteger(exact) ? exact : exact.toFixed(1)}%</span>
       <span className="dial-cap">Readiness</span>
     </div>
   )

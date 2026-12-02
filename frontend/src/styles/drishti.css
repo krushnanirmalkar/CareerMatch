@@ -36,7 +36,8 @@
   }
 }
 
-/* count-up dial: --p is an animatable integer, so the number counts up too */
+/* count-up dial: --p is an animatable integer, so the coloured arc sweeps up
+   from 0 to the score; the number itself is plain text (.dial-value) */
 @property --p {
   syntax: '<integer>';
   inherits: false;
@@ -49,7 +50,7 @@
   }
 }
 
-/* ---------- stepper (Discover / Evaluate / Upskill) ---------- */
+/* ---------- stepper (Discover / Evaluate) ---------- */
 
 .stepper {
   display: flex;
@@ -194,16 +195,17 @@
   background: var(--surface);
 }
 
-.dial::after {
+/* the value is real text from React, not a CSS counter: --p is registered with
+   inherits: false, so a ::after could never read it and always showed 0% */
+.dial-value {
   position: relative;
-  counter-reset: n var(--p);
-  content: counter(n) '%';
   font-family: var(--font-display);
   font-size: 2.4rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--ink);
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .dial-cap {
@@ -233,7 +235,7 @@
     width: 140px;
     height: 140px;
   }
-  .dial::after {
+  .dial-value {
     font-size: 2rem;
   }
   .dial-cap {
@@ -351,72 +353,6 @@
 
 .rank-card .bar-fill {
   background: linear-gradient(90deg, var(--accent), var(--primary));
-}
-
-/* ---------- theme switch ---------- */
-
-.theme-switch {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: none;
-  border: 0;
-  padding: 6px 4px;
-  font: inherit;
-  font-size: 0.76rem;
-  color: var(--ink-muted);
-  cursor: pointer;
-  border-radius: var(--radius-ctl);
-  transition: color 0.16s ease;
-}
-
-.theme-switch:hover {
-  color: var(--ink);
-}
-
-.theme-track {
-  flex: none;
-  width: 38px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--tint-info);
-  border: 1px solid var(--line-strong);
-  position: relative;
-  transition: background 0.18s ease, border-color 0.18s ease;
-}
-
-.theme-knob {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--ink-muted);
-  transition: transform 0.18s ease, background 0.18s ease;
-}
-
-.theme-switch[aria-checked='true'] .theme-track {
-  background: var(--primary);
-  border-color: var(--primary);
-}
-
-.theme-switch[aria-checked='true'] .theme-knob {
-  transform: translateX(18px);
-  background: var(--on-primary);
-}
-
-.theme-switch:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* narrow rail: keep the switch, drop the words (accessible name stays in the DOM) */
-@media (max-width: 900px) {
-  .theme-switch {
-    font-size: 0;
-    gap: 0;
-  }
 }
 
 /* ---------- reduced motion ---------- */

@@ -235,10 +235,9 @@ if "parsed_skills" not in st.session_state:
 # --------------------------------------------------
 # Navigation Tabs
 # --------------------------------------------------
-tab1, tab2, tab3, tab4 = st.tabs([
+tab1, tab2, tab3 = st.tabs([
     "Target Role Analysis",
     "Career Discovery",
-    "Industry Competencies (ESCO)",
     "Model Evaluation & Stats"
 ])
 
@@ -266,17 +265,6 @@ with tab1:
                 if d_skills: st.session_state.parsed_skills = d_skills
                 
                 st.success(f"Resume parsed: {len(d_skills)} skills & {d_edu or 'degree'} detected.")
-
-        st.markdown("---")
-        st.markdown("**Engine Specifications:**")
-        st.markdown("""
-        <ul class="spec-list">
-            <li><span class="spec-key">Instance Matching</span><span class="spec-val">K-Nearest Neighbors</span></li>
-            <li><span class="spec-key">Readiness Calibration</span><span class="spec-val">Logistic Regression</span></li>
-            <li><span class="spec-key">Skill Benchmarks</span><span class="spec-val">Random Forest Ensemble</span></li>
-            <li><span class="spec-key">Taxonomy Standard</span><span class="spec-val">European Commission ESCO</span></li>
-        </ul>
-        """, unsafe_allow_html=True)
 
     with col_main:
         st.markdown("#### Candidate Profile & Target Role")
@@ -529,40 +517,9 @@ with tab2:
                     """, unsafe_allow_html=True)
 
 # ==================================================
-# TAB 3: ESCO Taxonomy Explorer
+# TAB 3: Model Benchmarks & Metrics
 # ==================================================
 with tab3:
-    st.markdown("#### European Skills, Competences and Occupations (ESCO)")
-    st.caption("Standardized ontology from the European Commission indexing 3,000+ professions and verified skills.")
-
-    if esco_matrix:
-        search_query = st.text_input("Filter Occupations (e.g. 'software', 'analyst', 'manager'):", "data")
-        filtered_roles = [r for r in esco_matrix.keys() if search_query.lower() in r.lower()]
-
-        if filtered_roles:
-            selected_esco_role = st.selectbox("Select Occupation", filtered_roles[:60])
-            role_data = esco_matrix[selected_esco_role]
-            
-            st.markdown(f"**Description:** {role_data.get('description', 'N/A')}")
-
-            e_col, o_col = st.columns(2)
-            with e_col:
-                st.caption("Essential Skills (Mandatory)")
-                ess_html = "".join([f'<span class="skill-chip-matched">{sk}</span>' for sk in role_data.get("essential_skills", [])[:14]])
-                st.markdown(ess_html, unsafe_allow_html=True)
-            with o_col:
-                st.caption("Optional Competencies (Bonus)")
-                opt_html = "".join([f'<span class="skill-chip-secondary">{sk}</span>' for sk in role_data.get("optional_skills", [])[:14]])
-                st.markdown(opt_html, unsafe_allow_html=True)
-        else:
-            st.info("No matching occupations found.")
-    else:
-        st.info("ESCO matrix is being indexed.")
-
-# ==================================================
-# TAB 4: Model Benchmarks & Metrics
-# ==================================================
-with tab4:
     st.markdown("#### Empirical Model Benchmarking & Statistical Evaluation")
     st.caption("Model performance comparison across 55 discrete career classes evaluated on an 80/20 stratified test set.")
 

@@ -2,8 +2,7 @@ import React from 'react'
 
 const STEPS = [
   { title: 'Discover', detail: 'Find roles that fit you' },
-  { title: 'Evaluate', detail: 'Check fit for your dream role' },
-  { title: 'Upskill', detail: 'Follow your learning path' }
+  { title: 'Evaluate', detail: 'Check fit for your dream role' }
 ]
 
 /**
