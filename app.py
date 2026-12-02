@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import joblib
 import os
+import io
 import json
 import re
 from pypdf import PdfReader
@@ -18,208 +19,33 @@ st.set_page_config(
 )
 
 # --------------------------------------------------
-# Professional SaaS Design System (Clean, Minimal, High-End Corporate)
+# Design System (assets/theme.css)
 # --------------------------------------------------
-st.markdown("""
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-    
-    html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-        color: #1E293B;
-    }
+ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 
-    /* Background & Container */
-    .stApp {
-        background-color: #F8FAFC;
-    }
+THEME_PATH = os.path.join(ASSETS_DIR, "theme.css")
 
-    /* Clean Navbar / Header */
-    .drishti-header {
-        background: #FFFFFF;
-        border-bottom: 1px solid #E2E8F0;
-        padding: 24px 32px;
-        margin: -4rem -4rem 2rem -4rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-    .brand-title {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #0F172A;
-        letter-spacing: -0.02em;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-    .brand-badge {
-        background: #EFF6FF;
-        color: #2563EB;
-        font-size: 0.75rem;
-        font-weight: 600;
-        padding: 3px 8px;
-        border-radius: 6px;
-        border: 1px solid #DBEAFE;
-    }
-    .brand-sub {
-        color: #64748B;
-        font-size: 0.9rem;
-        margin-top: 4px;
-        font-weight: 400;
-    }
+@st.cache_data(show_spinner=False)
+def load_theme_css(signature):
+    """signature = the file's mtime, so editing the CSS reloads it on the next rerun."""
+    with io.open(THEME_PATH, "r", encoding="utf-8") as f:
+        return f.read()
 
-    /* Structured Panels */
-    .content-panel {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 24px;
-        margin-bottom: 20px;
-        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-    }
-    .panel-header {
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: #0F172A;
-        margin-bottom: 16px;
-        border-bottom: 1px solid #F1F5F9;
-        padding-bottom: 10px;
-    }
+def theme_css():
+    if not os.path.exists(THEME_PATH):
+        return "/* assets/theme.css is missing - the app runs unstyled. */"
+    return load_theme_css(os.path.getmtime(THEME_PATH))
 
-    /* Badges */
-    .skill-chip-matched {
-        display: inline-flex;
-        align-items: center;
-        background: #F0FDF4;
-        color: #166534;
-        border: 1px solid #BBF7D0;
-        padding: 4px 10px;
-        border-radius: 6px;
-        font-size: 0.82rem;
-        font-weight: 500;
-        margin: 3px;
-    }
-    .skill-chip-missing {
-        display: inline-flex;
-        align-items: center;
-        background: #FEF2F2;
-        color: #991B1B;
-        border: 1px solid #FECACA;
-        padding: 4px 10px;
-        border-radius: 6px;
-        font-size: 0.82rem;
-        font-weight: 500;
-        margin: 3px;
-    }
-    .skill-chip-secondary {
-        display: inline-flex;
-        align-items: center;
-        background: #F8FAFC;
-        color: #475569;
-        border: 1px solid #E2E8F0;
-        padding: 4px 10px;
-        border-radius: 6px;
-        font-size: 0.82rem;
-        font-weight: 500;
-        margin: 3px;
-    }
-
-    /* Clean Result Card */
-    .metric-hero {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 20px 24px;
-        margin: 16px 0;
-        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-    .metric-value-huge {
-        font-size: 2.2rem;
-        font-weight: 700;
-        color: #0F172A;
-    }
-
-    /* Fallback / Exploration Cards */
-    .career-result-card {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 10px;
-        padding: 18px;
-        text-align: left;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-        transition: border-color 0.15s ease;
-    }
-    .career-result-card:hover {
-        border-color: #2563EB;
-    }
-    .career-rank {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: #2563EB;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 6px;
-    }
-    .career-name {
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: #0F172A;
-        margin-bottom: 6px;
-    }
-    .career-match-bar {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #059669;
-    }
-
-    /* Clean Tabs */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 24px;
-        border-bottom: 1px solid #E2E8F0;
-        padding-bottom: 0px;
-    }
-    .stTabs [data-baseweb="tab"] {
-        color: #64748B;
-        font-size: 0.95rem;
-        font-weight: 500;
-        padding: 10px 4px;
-        border: none !important;
-        background: transparent !important;
-    }
-    .stTabs [aria-selected="true"] {
-        color: #2563EB !important;
-        font-weight: 600 !important;
-        border-bottom: 2px solid #2563EB !important;
-    }
-
-    /* Form buttons */
-    .stButton>button {
-        background-color: #2563EB !important;
-        color: white !important;
-        border: none !important;
-        border-radius: 8px !important;
-        font-weight: 600 !important;
-        padding: 10px 24px !important;
-        box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2) !important;
-    }
-    .stButton>button:hover {
-        background-color: #1D4ED8 !important;
-    }
-</style>
-""", unsafe_allow_html=True)
+st.markdown("<style>" + theme_css() + "</style>", unsafe_allow_html=True)
 
 # --------------------------------------------------
-# Top SaaS App Header
+# Masthead
 # --------------------------------------------------
 st.markdown("""
 <div class="drishti-header">
     <div>
         <div class="brand-title">
-            🧭 Drishti
+            <span class="brand-mark">🧭</span> Drishti
             <span class="brand-badge">Intelligence Engine</span>
         </div>
         <div class="brand-sub">
@@ -443,10 +269,14 @@ with tab1:
 
         st.markdown("---")
         st.markdown("**Engine Specifications:**")
-        st.caption("• **Instance Matching:** K-Nearest Neighbors")
-        st.caption("• **Readiness Calibration:** Logistic Regression")
-        st.caption("• **Skill Benchmarks:** Random Forest Ensemble")
-        st.caption("• **Taxonomy Standard:** European Commission ESCO")
+        st.markdown("""
+        <ul class="spec-list">
+            <li><span class="spec-key">Instance Matching</span><span class="spec-val">K-Nearest Neighbors</span></li>
+            <li><span class="spec-key">Readiness Calibration</span><span class="spec-val">Logistic Regression</span></li>
+            <li><span class="spec-key">Skill Benchmarks</span><span class="spec-val">Random Forest Ensemble</span></li>
+            <li><span class="spec-key">Taxonomy Standard</span><span class="spec-val">European Commission ESCO</span></li>
+        </ul>
+        """, unsafe_allow_html=True)
 
     with col_main:
         st.markdown("#### Candidate Profile & Target Role")
@@ -694,7 +524,7 @@ with tab2:
                         <div class="career-rank">{ranks[idx]}</div>
                         <div class="career-name">{role}</div>
                         <div class="career-match-bar">{score*100:.1f}%</div>
-                        <div style="color:#64748B; font-size:0.8rem; margin-top:4px;">KNN Confidence</div>
+                        <div class="career-meta">KNN Confidence</div>
                     </div>
                     """, unsafe_allow_html=True)
 
@@ -781,5 +611,6 @@ with tab4:
         feat_df.columns = ["Skill / Competency", "Relative Importance (%)"]
         st.dataframe(feat_df, use_container_width=True, hide_index=True)
 
-st.divider()
-st.caption("Drishti • Institutional Career Intelligence Engine • Capstone Project")
+st.markdown("""
+<div class="drishti-footer">Drishti • Institutional Career Intelligence Engine • Capstone Project</div>
+""", unsafe_allow_html=True)

@@ -1,0 +1,10 @@
+DEMO RESUME - fake test data, used only to check the "Quick Profile Import" parser.
+Delete this file if you do not need it.
+
+Riya Demo
+B.Tech in Computer Science
+Interest: Data Analysis
+
+Skills: Python, SQL, Data Analysis, Communication, Excel, Machine Learning, Databases, Pandas
+
+Projects: built a small career prediction dashboard.

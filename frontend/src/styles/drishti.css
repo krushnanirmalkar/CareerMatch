@@ -1,0 +1,433 @@
+/* Drishti UI kit port: keyframes, stepper, dial, chips, roadmap, theme switch */
+
+/* ---------- keyframes ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* count-up dial: --p is an animatable integer, so the number counts up too */
+@property --p {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes fill {
+  to {
+    --p: var(--target);
+  }
+}
+
+/* ---------- stepper (Discover / Evaluate / Upskill) ---------- */
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--s2);
+}
+
+.step {
+  position: relative;
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-ctl);
+  background: none;
+  padding: 10px 12px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.step:hover {
+  background: var(--tint-info);
+  color: var(--ink);
+}
+
+.step-num {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--tint-info);
+  color: var(--ink-muted);
+  border: 1px solid var(--hairline);
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.step-text b {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: inherit;
+  letter-spacing: -0.01em;
+}
+
+.step-text span {
+  font-size: 0.74rem;
+}
+
+.step[aria-current='step'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  animation: pop 0.3s ease both;
+}
+
+.step[aria-current='step'] .step-text b,
+.step[aria-current='step'] .step-text span {
+  color: var(--on-accent);
+}
+
+.step[aria-current='step'] .step-text span {
+  opacity: 0.8;
+}
+
+.step[aria-current='step'] .step-num {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+
+.step.done {
+  color: var(--ink);
+}
+
+.step.done .step-num {
+  background: var(--tint-ok);
+  border-color: var(--tint-ok-line);
+  color: var(--accent-ink);
+}
+
+/* connector line between steps */
+.step + .step::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--s2) * -1 - 1px);
+  top: 50%;
+  width: var(--s2);
+  height: 2px;
+  background: var(--hairline);
+}
+
+@media (max-width: 700px) {
+  .step + .step::before {
+    display: none;
+  }
+  .step {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- readiness dial (conic ring that counts up) ---------- */
+
+.dial {
+  --sf: var(--primary);
+  --p: var(--target);
+  position: relative;
+  flex: none;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: conic-gradient(var(--sf) calc(var(--p) * 3.6deg), var(--hairline) 0);
+  animation: fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  display: grid;
+  place-items: center;
+}
+
+.dial::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.dial::after {
+  position: relative;
+  counter-reset: n var(--p);
+  content: counter(n) '%';
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.dial-cap {
+  position: absolute;
+  bottom: 34px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.dial.ok {
+  --sf: var(--accent);
+}
+
+.dial.warn {
+  --sf: var(--primary);
+}
+
+.dial.bad {
+  --sf: var(--bad);
+}
+
+@media (max-width: 600px) {
+  .dial {
+    width: 140px;
+    height: 140px;
+  }
+  .dial::after {
+    font-size: 2rem;
+  }
+  .dial-cap {
+    bottom: 26px;
+  }
+}
+
+/* ---------- upskilling roadmap ---------- */
+
+.road {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--s3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.road::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--primary));
+  border-radius: 999px;
+}
+
+.stop {
+  position: relative;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-ctl);
+  background: var(--surface);
+  padding: 12px var(--s2);
+  animation: rise 0.4s ease both;
+}
+
+.stop:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.stop:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.stop::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--s3) * -1 + 3px);
+  top: 16px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--primary);
+}
+
+.stop:nth-child(2)::before {
+  border-color: var(--accent-ink);
+}
+
+.stop:nth-child(3)::before {
+  border-color: var(--primary);
+}
+
+.stop-label {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.stop-text {
+  margin-top: 2px;
+  font-size: 0.86rem;
+  color: var(--ink-body);
+}
+
+.stop-text strong {
+  color: var(--ink);
+}
+
+.plan .road {
+  margin-top: var(--s2);
+}
+
+/* ---------- alternative match cards (kit badge + gradient bar) ---------- */
+
+.rank-card {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rank-cards .rank-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.rank-cards .rank-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.rank-card:hover {
+  border-color: var(--line-strong);
+}
+
+.rank-tag {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: var(--radius-chip);
+  background: var(--tint-warn);
+  color: var(--warn-ink);
+}
+
+.rank-card .bar-fill {
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+}
+
+/* ---------- theme switch ---------- */
+
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: var(--radius-ctl);
+  transition: color 0.16s ease;
+}
+
+.theme-switch:hover {
+  color: var(--ink);
+}
+
+.theme-track {
+  flex: none;
+  width: 38px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--tint-info);
+  border: 1px solid var(--line-strong);
+  position: relative;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.theme-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.theme-switch[aria-checked='true'] .theme-track {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.theme-switch[aria-checked='true'] .theme-knob {
+  transform: translateX(18px);
+  background: var(--on-primary);
+}
+
+.theme-switch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* narrow rail: keep the switch, drop the words (accessible name stays in the DOM) */
+@media (max-width: 900px) {
+  .theme-switch {
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+}
